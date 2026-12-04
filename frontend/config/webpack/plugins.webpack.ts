@@ -1,46 +1,27 @@
 import ReactRefreshWebpackPlugin from "@pmmmwh/react-refresh-webpack-plugin"
-import CircularPlugin from "circular-dependency-plugin"
-import ESLintWebpackPlugin from "eslint-webpack-plugin"
 import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin"
 import HtmlWebpackPlugin from "html-webpack-plugin"
-import { DefinePlugin, ProgressPlugin, type WebpackPluginInstance } from "webpack"
+import MiniCssExtractPlugin from "mini-css-extract-plugin"
+import path from "node:path"
+import { DefinePlugin, type WebpackPluginInstance } from "webpack"
 import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer"
 import { type buildOptionsType } from "./types/config"
-import MiniCssExtractPlugin from "mini-css-extract-plugin"
-import StylelintWebpackPlugin from "stylelint-webpack-plugin"
 
 export function pluginsWebpack({
 	paths,
 	isDev,
 	isAnalyze,
-	apiUrl,
-	project
+	project = "frontend"
 }: buildOptionsType): WebpackPluginInstance[] {
-	const circularPlugin = new CircularPlugin({
-		exclude: /node_modules/,
-		failOnError: true
-	}) as unknown as WebpackPluginInstance
-
-	const plugins = [
-		circularPlugin,
+	const plugins: WebpackPluginInstance[] = [
 		new HtmlWebpackPlugin({
 			template: paths.html
 		}),
-		new ProgressPlugin({ percentBy: null }),
 		new DefinePlugin({
 			__IS_DEV__: JSON.stringify(isDev),
 			__IS_ANALYZE__: JSON.stringify(isAnalyze),
-			__API_URL__: JSON.stringify(apiUrl),
+			__API_URL__: JSON.stringify("/"),
 			__PROJECT__: JSON.stringify(project)
-		}),
-		new ForkTsCheckerWebpackPlugin({
-			typescript: {
-				diagnosticOptions: {
-					semantic: true,
-					syntactic: true
-				},
-				mode: "write-references"
-			}
 		})
 	]
 
@@ -48,28 +29,21 @@ export function pluginsWebpack({
 		plugins.push(
 			new ReactRefreshWebpackPlugin({
 				overlay: false
+			}),
+			new ForkTsCheckerWebpackPlugin({
+				typescript: {
+					diagnosticOptions: {
+						semantic: true,
+						syntactic: true
+					}
+				}
 			})
 		)
-
-		plugins.push(
-			new ESLintWebpackPlugin({
-				extensions: ["ts", "tsx"]
-			})
-		)
-
-		plugins.push(
-			new StylelintWebpackPlugin({
-				files: ["src/**/*.scss"],
-				fix: true
-			})
-		)
-	}
-
-	if (!isDev) {
+	} else {
 		plugins.push(
 			new MiniCssExtractPlugin({
 				filename: "css/[name].[contenthash:8].css",
-				chunkFilename: "css/[id].[contenthash:8].css"
+				chunkFilename: "css/[name].[contenthash:8].css"
 			})
 		)
 	}
@@ -77,7 +51,11 @@ export function pluginsWebpack({
 	if (isAnalyze) {
 		plugins.push(
 			new BundleAnalyzerPlugin({
-				openAnalyzer: false
+				analyzerMode: "static",
+				openAnalyzer: false,
+				reportFilename: path.join(paths.reports, "bundle-analyzer.html"),
+				reportTitle: "Catalog plugins — bundle report",
+				generateStatsFile: false
 			})
 		)
 	}

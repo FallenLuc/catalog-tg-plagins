@@ -11,6 +11,15 @@ const config: JestConfigWithTsJest = {
 	rootDir: "../../",
 	roots: ["<rootDir>"],
 	setupFilesAfterEnv: ["<rootDir>/config/jest/jest.setup.ts"],
+	transform: {
+		"^.+\\.(ts|tsx|js|jsx)$": [
+			"ts-jest",
+			{
+				tsconfig: "<rootDir>/tsconfig.json",
+				isolatedModules: true
+			}
+		]
+	},
 	moduleDirectories: ["node_modules", "<rootDir>"],
 	modulePaths: [compilerOptions.baseUrl],
 	testMatch: ["<rootDir>src/**/*(*.)@(spec|test).[tj]s?(x)"],

@@ -1,15 +1,15 @@
 import { useCallback, useRef } from "react"
 
 export function useDebounce(callback: (...args: any[]) => void, delay = 400) {
-	const timer = useRef<NodeJS.Timeout>(undefined)
+	const timerRef = useRef<NodeJS.Timeout>(undefined)
 
 	return useCallback(
 		(...args: any[]) => {
-			if (timer.current) {
-				clearTimeout(timer.current)
+			if (timerRef.current) {
+				clearTimeout(timerRef.current)
 			}
 
-			timer.current = setTimeout(() => {
+			timerRef.current = setTimeout(() => {
 				callback(...args)
 			}, delay)
 		},

@@ -6,6 +6,5 @@ export const mainPathsWebpack = (dirname: string): buildOptionsType["paths"] => 
 	entry: path.resolve(dirname, "src", "index.tsx"),
 	build: path.resolve(dirname, "build"),
 	src: path.resolve(dirname, "src"),
-	locales: path.resolve(dirname, "public", "locales"),
-	buildLocales: path.resolve(dirname, "build", "locales")
+	reports: path.resolve(dirname, "reports")
 })

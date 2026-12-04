@@ -1,0 +1,18 @@
+# dependencies
+node_modules
+
+# production build
+build
+
+# reports (bundle-analyzer, tests)
+reports
+coverage
+
+# storybook
+storybook-static
+
+# local env (see .env.example)
+.env.local
+
+# misc
+*.log

@@ -12,7 +12,7 @@
 | **TanStack Query** | Получение и кеширование списка, карточки, тегов и текущей сессии. После сохранения обновляет данные каталога. **Axios отправляет запрос, TanStack Query управляет его состоянием.** |
 | **Redux Toolkit + React Redux** | Общее состояние интерфейса. Для MVP есть конкретная задача: открыть единый редактор из каталога или карточки. В Redux достаточно хранить состояние «закрыт / создание / редактирование по ID». |
 | **dnd-kit** | Сортировка изображений перетаскиванием внутри формы. Новый порядок сразу отражается в черновике. |
-| **Webpack + webpack-dev-server**, **pnpm** | Своя сборка, локальный dev-сервер с прокси `/api`, production-сборка в `frontend/dist`. |
+| **Webpack + webpack-dev-server**, **pnpm** | Своя сборка, локальный dev-сервер с прокси `/api`, production-сборка в `frontend/build`. |
 
 ### Что фиксируем по интерфейсу
 
@@ -22,3 +22,28 @@
 - **Изображения.** Администратор **выбирает файлы, а не вводит URL**. В форме — упорядоченный список с кнопками выбора и замены файла, предпросмотром, удалением и drag-and-drop. Предлагаю отправлять новые файлы при нажатии «Сохранить», чтобы отмена редактирования не запускала загрузку. Порядок в форме определяет порядок в галерее; пустая галерея допустима.
 
 **Главное решение по состоянию:** Redux включаем, но не превращаем во второй кеш. Параметры выдачи живут в **URL**, данные сервера — в **TanStack Query**, несохранённые поля и выбранные файлы — в **React Hook Form**, состояние общего модального окна — в **Redux Toolkit**. RTK Query не добавляем: эту задачу уже решает TanStack Query.
+
+## Сборка и запуск
+
+Стек сборки: **Webpack 5 → SWC** (транспиляция TS/JS/TSX/JSX, автоматический JSX-рантайм) → **Terser** (минификация JS) → **Lightning CSS** (минификация CSS). Production-сборка идёт в `frontend/build`. Единый список браузеров — `frontend/.browserslistrc`. Линтинг — плоский конфиг ESLint `frontend/eslint.config.mjs`.
+
+| Команда | Назначение |
+|---|---|
+| `pnpm dev` | Локальный dev-сервер Webpack с HMR и прокси `/api` и `/media`. |
+| `pnpm build` | Production-сборка в `frontend/build` (минификация JS — Terser, CSS — Lightning CSS). |
+| `pnpm build:analyze` | Production-сборка + статический HTML-отчёт Bundle Analyzer в `frontend/reports` (вне `build/`). |
+| `pnpm typecheck` | Проверка типов TypeScript (`tsc --noEmit`). |
+| `pnpm lint` / `pnpm lint:fix` | ESLint (flat-конфиг `eslint.config.mjs`) и автоисправления. |
+| `pnpm storybook:build` | Production-сборка Storybook 9 в `storybook-static`. |
+| `pnpm test:unit` | Юнит-тесты Jest (ts-jest). |
+
+### Переменные окружения
+
+Настройки dev-сервера читаются из необязательного `frontend/.env.local` (приоритет: переменная процесса → `.env.local` → значение по умолчанию). Пример и описание — в `frontend/.env.example`. `.env.local` в git не попадает.
+
+| Переменная | По умолчанию | Назначение |
+|---|---|---|
+| `DEV_PORT` | `8081` | Порт dev-сервера Webpack (целое число от 1 до 65535). |
+| `DEV_PROXY_TARGET` | `http://127.0.0.1:8000` | Адрес бэкенда, на который dev-сервер проксирует `/api` и `/media` (без обрезания префикса). |
+
+Production использует `devtool: "hidden-source-map"` (source maps приватные, в бандл не попадают) и разделение кода `splitChunks: { chunks: "all" }` + `runtimeChunk: "single"`; динамические `import()` сохраняются.

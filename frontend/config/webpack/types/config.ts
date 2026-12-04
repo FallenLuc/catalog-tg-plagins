@@ -5,24 +5,21 @@ export type buildPathsType = {
 	build: string
 	html: string
 	src: string
-	locales: string
-	buildLocales: string
+	reports: string
 }
 
 export type buildEnvType = {
 	mode: buildMode
-	port: buildOptionsType["port"]
-	isAnalyze: "true" | "false"
-	apiUrl: buildOptionsType["apiUrl"]
+	isAnalyze?: boolean | "true" | "false"
 }
 
 export type buildOptionsType = {
 	mode?: buildMode
 	paths: buildPathsType
 	port?: number
+	proxyTarget?: string
 	aliases: Record<string, string>
 	isDev: boolean
 	isAnalyze?: boolean
 	project?: "frontend" | "storybook" | "jest"
-	apiUrl: string
 }

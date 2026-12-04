@@ -1,10 +1,10 @@
 import { type RuleSetRule } from "webpack"
 
 export const svgrLoaders = (): RuleSetRule[] => {
-	const svgrLoaderComponent = {
+	const svgrComponent: RuleSetRule = {
 		test: /\.svg$/i,
 		issuer: /\.[jt]sx?$/,
-		resourceQuery: { not: [/url/] },
+		resourceQuery: { not: /url/ },
 		use: [
 			{
 				loader: "@svgr/webpack",
@@ -25,12 +25,13 @@ export const svgrLoaders = (): RuleSetRule[] => {
 		]
 	}
 
-	const svgrLoaderIcon = {
+	const svgAsset: RuleSetRule = {
 		test: /\.svg$/i,
-		type: "asset",
-		resourceQuery: /url/,
-		use: ["@svgr/webpack"]
+		type: "asset/resource",
+		generator: {
+			filename: "assets/[name].[contenthash:8][ext]"
+		}
 	}
 
-	return [svgrLoaderComponent, svgrLoaderIcon]
+	return [{ oneOf: [svgrComponent, svgAsset] }]
 }
