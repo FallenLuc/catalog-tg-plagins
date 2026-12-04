@@ -1,0 +1,9 @@
+{
+	"projectId": "Project:",
+	"zip": true,
+	"projectToken": "",
+	"buildScriptName": "storybook:build",
+	"storybookConfigDir": "config/storybook",
+	"onlyChanged": true,
+	"debug": false
+}
