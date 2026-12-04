@@ -1,6 +1,7 @@
 # dependencies
 /node_modules
 /src/dev/
+/.venv
 
 # testing
 /coverage
