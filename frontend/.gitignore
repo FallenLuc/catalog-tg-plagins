@@ -10,9 +10,18 @@ coverage
 
 # storybook
 storybook-static
+*storybook.log
+*diagnostics.json
+chromatic.log
 
 # local env (see .env.example)
 .env.local
+.env.*.local
 
-# misc
+# tooling caches
+.eslintcache
+*.tsbuildinfo
+
+# logs
 *.log
+npm-debug.log*

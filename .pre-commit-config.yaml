@@ -1,0 +1,29 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+  - repo: local
+    hooks:
+      # --- Backend (Python) ---
+      - id: ruff-format
+        name: ruff format (backend)
+        entry: uv run --directory backend ruff format
+        language: system
+        pass_filenames: false
+        types_or: [python]
+        files: ^backend/
+
+      - id: ruff-check
+        name: ruff check (backend)
+        entry: uv run --directory backend ruff check --fix
+        language: system
+        pass_filenames: false
+        types_or: [python]
+        files: ^backend/
+
+      # --- Frontend (TypeScript/React) ---
+      - id: frontend-lint-staged
+        name: frontend (prettier + eslint + stylelint)
+        entry: bash -c 'cd frontend && pnpm lint-staged'
+        language: system
+        pass_filenames: false
+        files: ^frontend/

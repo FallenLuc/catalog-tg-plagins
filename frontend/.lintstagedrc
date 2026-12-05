@@ -1,5 +1,5 @@
 {
-  "**/*.{ts,tsx}": "pnpm lint:ts:fix",
-  "**/*{.css,.scss}": "pnpm lint:style:fix",
-  "**/*{.ts,.tsx,.json,.html,.css,.scss}": "pnpm format"
+  "**/*.{ts,tsx,js,jsx}": ["eslint --fix", "prettier --write"],
+  "**/*.{css,scss}": ["stylelint --fix", "prettier --write"],
+  "**/*.{json,html}": "prettier --write"
 }

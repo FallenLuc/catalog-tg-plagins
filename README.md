@@ -19,6 +19,29 @@
 | Бэкенд | Python, FastAPI, Pydantic, SQLAlchemy |
 | Хранение | PostgreSQL, миграции Alembic; файлы изображений — на отдельном томе |
 
+## Git-хуки (pre-commit)
+
+Перед каждым коммитом автоматически запускаются проверки через [pre-commit](https://pre-commit.com):
+
+- **backend (Python):** `ruff format` + `ruff check --fix`
+- **frontend (TypeScript/React):** `lint-staged` (Prettier + ESLint + Stylelint)
+
+### Установка (один раз)
+
+```sh
+cd backend
+uv sync                      # ставит зависимости, включая ruff и pre-commit
+uv run pre-commit install    # устанавливает git-хук
+```
+
+После этого хук срабатывает при каждом `git commit` — в том числе из IDE.
+
+Запустить все проверки вручную:
+
+```sh
+cd backend && uv run pre-commit run --all-files
+```
+
 ## Документация
 
 [Контракт API и примеры JSON](docs/api.md) · [Архитектура фронтенда](docs/frontend.md) · [Архитектура бэкенда](docs/backend.md)
