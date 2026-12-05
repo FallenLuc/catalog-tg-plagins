@@ -1,8 +1,7 @@
 import { ErrorBoundaryProvider } from "@providers/ErrorBoundaryProvider"
 import { RouterProvider } from "@providers/RouterProvider"
-import { memo } from "react"
 
-const App = memo(() => {
+function App() {
 	return (
 		<div className={"app"}>
 			<ErrorBoundaryProvider>
@@ -10,6 +9,6 @@ const App = memo(() => {
 			</ErrorBoundaryProvider>
 		</div>
 	)
-})
+}
 
 export default App

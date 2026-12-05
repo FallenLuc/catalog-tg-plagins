@@ -9,12 +9,10 @@ export function createReduxStore(initialState?: mainStateMap) {
 		[rtkBaseApi.reducerPath]: rtkBaseApi.reducer
 	}
 
-	const appStore = configureStore({
+	return configureStore({
 		reducer: rootReducer,
 		devTools: __IS_DEV__,
 		preloadedState: initialState,
 		middleware: getDefaultMiddleware => getDefaultMiddleware({}).concat(rtkBaseApi.middleware)
 	})
-
-	return appStore
 }

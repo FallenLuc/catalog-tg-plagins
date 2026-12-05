@@ -1,5 +1,3 @@
-// Noinspection JSUnusedGlobalSymbols
-
 declare module "*.module.css" {
 	type IClassNames = Record<string, string>
 	const classNames: IClassNames
@@ -28,6 +26,4 @@ declare module "*.svg?url"
 declare module "*.json"
 
 declare let __IS_DEV__: boolean
-declare let __IS_ANALYZE__: boolean
 declare let __API_URL__: string
-declare let __PROJECT__: "frontend" | "storybook" | "jest"

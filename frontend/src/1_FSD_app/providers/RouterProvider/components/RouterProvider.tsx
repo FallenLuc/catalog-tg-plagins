@@ -1,15 +1,15 @@
 import { MainPage } from "@pages/MainPage"
-import { memo, Suspense, useMemo } from "react"
+import { Suspense } from "react"
 import { Routes } from "react-router-dom"
 
-export const RouterProvider = memo(() => {
-	const fallbackPage = useMemo(() => <></>, [])
+export function RouterProvider() {
+	const fallbackPage = <></>
 
 	return (
 		<Suspense fallback={fallbackPage}>
 			<Routes>
-				<MainPage/>
+				<MainPage />
 			</Routes>
 		</Suspense>
 	)
-})
+}
