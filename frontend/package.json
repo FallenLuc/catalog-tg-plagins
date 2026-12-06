@@ -15,13 +15,17 @@
 		"build:analyze": "webpack --env mode=production isAnalyze=true",
 		"lint:ts": "eslint .",
 		"lint:ts:fix": "eslint . --fix",
+		"lint:css": "stylelint \"src/**/*.{css,scss}\"",
+		"lint:css:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
+		"lint": "pnpm run lint:ts:fix && pnpm run lint:css:fix",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"typecheck": "tsc --noEmit",
 		"test:unit": "jest --config ./config/jest/jest.config.ts",
 		"test:ui": "chromatic",
 		"storybook:start": "storybook dev -c config/storybook -p 6006 --no-open",
-		"storybook:build": "storybook build -ci -c config/storybook"
+		"storybook:build": "storybook build -ci -c config/storybook",
+		"check": "pnpm run lint && pnpm run format && pnpm run typecheck"
 	},
 	"author": {
 		"name": "Lucifer Meridian"
