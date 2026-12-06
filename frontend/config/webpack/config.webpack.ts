@@ -24,7 +24,7 @@ export function configWebpack(options: buildOptionsType): Configuration {
 			buildDependencies: {
 				config: [
 					__filename,
-					__dirname,
+					__dirname + path.sep,
 					path.resolve(__dirname, "..", "..", "webpack.config.ts"),
 					path.resolve(__dirname, "..", "..", ".browserslistrc"),
 					path.resolve(__dirname, "..", "..", "tsconfig.paths.json"),

@@ -1,3 +1,4 @@
+import { routes } from "@config/router"
 import { Button, Result } from "antd"
 import { useNavigate } from "react-router-dom"
 
@@ -5,7 +6,7 @@ function ForbiddenPage() {
 	const navigate = useNavigate()
 
 	const handleGoHome = () => {
-		navigate("/")
+		navigate(routes.catalog.to())
 	}
 
 	return (

@@ -1,4 +1,5 @@
 import { LoginOutlined } from "@ant-design/icons"
+import { routes } from "@config/router"
 import { Button, Flex, Layout, Typography } from "antd"
 import { Link } from "react-router-dom"
 import styles from "./Header.module.scss"
@@ -7,6 +8,7 @@ const { Header: AntHeader } = Layout
 
 export function Header() {
 	// TODO: добавить обработчик кнопки «Войти» (переход на /login)
+
 	return (
 		<AntHeader>
 			<Flex
@@ -14,7 +16,7 @@ export function Header() {
 				justify="space-between"
 				className={styles.headerContent}
 			>
-				<Link to="/">
+				<Link to={routes.catalog.to()}>
 					<Typography.Text
 						strong
 						className={styles.logo}

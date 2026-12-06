@@ -12,7 +12,8 @@ export const sassLoader = ({ isDev }: buildOptionsType): RuleSetRule => ({
 				modules: {
 					auto: /\.module\.(scss|sass)$/i,
 					localIdentName: isDev ? "[local]__[sha1:hash:hex:10]" : "[hash:base64:8]",
-					exportLocalsConvention: "camelCase"
+					exportLocalsConvention: "camelCase",
+					namedExport: false
 				}
 			}
 		},

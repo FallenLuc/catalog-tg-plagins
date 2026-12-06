@@ -17,6 +17,7 @@ export default tseslint.config(
 			"reports/**",
 			"backend/**",
 			".dependency-cruiser.js",
+			".lintstagedrc.js",
 			".stylelintrc.js",
 			"eslint.config.mjs",
 			"src/dev/**",
