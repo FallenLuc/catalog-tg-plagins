@@ -29,3 +29,9 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
+
+[tool.poe.tasks]
+dev = "uvicorn catalog_api.main:app --reload --port 8000"
+test = "pytest -q"
+lint = "ruff check ."
+format = "ruff format ."

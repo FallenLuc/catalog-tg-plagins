@@ -21,3 +21,8 @@ def get_tags() -> list[Tag]:
 @app.get("/api/tags")
 def list_tags(tags: Annotated[list[Tag], Depends(get_tags)]) -> list[Tag]:
     return tags
+
+
+@app.get("/api/health", tags=["system"])
+def health() -> dict[str, str]:
+    return {"status": "ok"}
