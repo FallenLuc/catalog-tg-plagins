@@ -1,0 +1,43 @@
+# VCS
+.git
+.gitignore
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+**/.DS_Store
+
+# Python: локальные окружения, кеши и артефакты сборки
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/htmlcov
+**/coverage.xml
+**/*.egg-info
+**/dist
+**/build
+
+# Frontend: зависимости и готовый билд (собирается внутри Docker)
+**/node_modules
+frontend/build
+frontend/reports
+frontend/coverage
+frontend/storybook-static
+
+# Локальные отчёты и кеши инструментов
+**/*.log
+**/.eslintcache
+**/*.tsbuildinfo
+
+# Локальные .env с секретами (шаблон .env.example не исключаем)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
