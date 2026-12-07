@@ -1,33 +1,20 @@
-from typing import Annotated
-
-from fastapi import Depends, FastAPI
-from pydantic import BaseModel
+from fastapi import APIRouter, FastAPI
 
 from catalog_api.frontend import configure_frontend
+from catalog_api.routers.plugins import plugins_router
+from catalog_api.routers.tags import tags_router
 
 app = FastAPI(title="Каталог плагинов")
+api_router = APIRouter(prefix="/api")
 
 
-class Tag(BaseModel):
-    id: int
-    text: str
-
-
-def get_tags() -> list[Tag]:
-    return [
-        Tag(id=3, text="Команда"),
-        Tag(id=8, text="Планирование"),
-    ]
-
-
-@app.get("/api/tags")
-def list_tags(tags: Annotated[list[Tag], Depends(get_tags)]) -> list[Tag]:
-    return tags
-
-
-@app.get("/api/health", tags=["system"])
+@api_router.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
+
+api_router.include_router(tags_router)
+api_router.include_router(plugins_router)
+app.include_router(api_router)
 
 configure_frontend(app)
