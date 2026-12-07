@@ -15,13 +15,17 @@
 		"build:analyze": "webpack --env mode=production isAnalyze=true",
 		"lint:ts": "eslint .",
 		"lint:ts:fix": "eslint . --fix",
+		"lint:css": "stylelint \"src/**/*.{css,scss}\"",
+		"lint:css:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
+		"lint": "pnpm run lint:ts:fix && pnpm run lint:css:fix",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"typecheck": "tsc --noEmit",
 		"test:unit": "jest --config ./config/jest/jest.config.ts",
 		"test:ui": "chromatic",
 		"storybook:start": "storybook dev -c config/storybook -p 6006 --no-open",
-		"storybook:build": "storybook build -ci -c config/storybook"
+		"storybook:build": "storybook build -ci -c config/storybook",
+		"check": "pnpm run lint && pnpm run format && pnpm run typecheck"
 	},
 	"author": {
 		"name": "Lucifer Meridian"
@@ -33,8 +37,8 @@
 		"@eslint/js": "^10.0.1",
 		"@jest/globals": "^30.1.3",
 		"@pmmmwh/react-refresh-webpack-plugin": "^0.6.1",
-		"@storybook/addon-webpack5-compiler-swc": "^4.0.7",
 		"@storybook/addon-docs": "^9.1.21",
+		"@storybook/addon-webpack5-compiler-swc": "^4.0.7",
 		"@storybook/react": "^9.1.21",
 		"@storybook/react-webpack5": "^9.1.21",
 		"@svgr/webpack": "^8.1.0",
@@ -98,8 +102,10 @@
 		"whatwg-fetch": "^3.6.20"
 	},
 	"dependencies": {
+		"@ant-design/icons": "^6.3.4",
 		"@headlessui/react": "^2.2.8",
 		"@reduxjs/toolkit": "^2.9.0",
+		"antd": "^6.7.2",
 		"axios": "^1.12.1",
 		"classnames": "^2.5.1",
 		"dayjs": "^1.11.18",

@@ -45,3 +45,24 @@ cd backend && uv run pre-commit run --all-files
 ## Документация
 
 [Контракт API и примеры JSON](docs/api.md) · [Архитектура фронтенда](docs/frontend.md) · [Архитектура бэкенда](docs/backend.md)
+
+## Запуск в Docker
+
+Образ собирается из корня репозитория: фронтенд компилируется внутри контейнера,
+а FastAPI отдаёт собранную статику, API и изображения с одного адреса.
+
+```sh
+# из корня репозитория
+docker build -t catalog-plugins .
+
+# запустить контейнер на http://localhost:8000
+docker run --rm --name catalog-plugins -p 8000:8000 catalog-plugins
+
+# остановить контейнер (Ctrl+C в том же терминале) или из другого:
+docker stop catalog-plugins
+```
+
+Приложение доступно по адресу <http://localhost:8000>. Для локальной разработки
+Docker не обязателен: Uvicorn запускается как обычно (`cd backend && uv run uvicorn
+catalog_api.main:app --reload --port 8000`), а Webpack Dev Server проксирует `/api`
+и `/media` на бэкенд.

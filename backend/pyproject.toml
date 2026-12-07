@@ -3,8 +3,11 @@ name = "catalog-api"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi",
+    "psycopg[binary]>=3,<4",
     "pydantic>=2.14.4",
+    "sqlalchemy>=2,<3",
     "uvicorn",
 ]
 
@@ -29,3 +32,9 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
+
+[tool.poe.tasks]
+dev = "uvicorn catalog_api.main:app --reload --port 8000"
+test = "pytest -q"
+lint = "ruff check ."
+format = "ruff format ."

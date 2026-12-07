@@ -7,15 +7,15 @@
 
 .app {
 	position: relative;
-	min-height: 100vh;
+	min-height: 100dvh;
 }
 
-.page {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	height: auto;
-	min-height: 100vh;
+.full_h {
+	min-height: 100dvh;
+}
+
+.relative {
+	position: relative;
 }
 
 // supports (storybook)
