@@ -1,5 +1,12 @@
-import type { PluginImage } from "./pluginImage"
-import type { PluginTag } from "./pluginTag"
+export type PluginImage = {
+	id: string
+	url: string
+}
+
+export type PluginTag = {
+	id: string
+	text: string
+}
 
 export type Plugin = {
 	id: string

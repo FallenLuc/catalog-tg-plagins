@@ -7,6 +7,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from catalog_api.db import get_db
+from catalog_api.errors import error_body
 from catalog_api.models import Plugin, Tag
 from catalog_api.schemas import ImageRead, PluginListRead, PluginRead, TagRead
 
@@ -42,14 +43,7 @@ def get_plugin(
 
     if plugin is None:
         return JSONResponse(
-            status_code=404,
-            content={
-                "error": {
-                    "code": "plugin_not_found",
-                    "message": "Плагин не найден.",
-                    "fields": {},
-                }
-            },
+            status_code=404, content=error_body("plugin_not_found", "Плагин не найден.")
         )
 
     return to_plugin_read(plugin)

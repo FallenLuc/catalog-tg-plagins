@@ -1,10 +1,6 @@
 import type { RequestPath } from "../constants/requestPath.constant"
 import { apiAxiosClient } from "../instances/axios.api"
 
-export type RequestOptions = {
-	signal?: AbortSignal
-}
-
 type ReadRequest = {
 	method: "GET" | "DELETE"
 	bodyType?: never
@@ -28,13 +24,12 @@ type WriteRequest =
 			body?: never
 	  }
 
-type RequestConfig = (ReadRequest | WriteRequest) &
-	RequestOptions & {
-		path: RequestPath
-		params?: Record<string, string | number | boolean | undefined>
-	}
+type RequestConfig = (ReadRequest | WriteRequest) & {
+	path: RequestPath
+	params?: Record<string, string | number | boolean | undefined>
+}
 
-export async function requestAxios<TResult>(config: RequestConfig): Promise<TResult> {
+export async function requestAxios<TData>(config: RequestConfig): Promise<TData> {
 	let data: object | undefined
 
 	if (config.bodyType === "json") {
@@ -52,11 +47,10 @@ export async function requestAxios<TResult>(config: RequestConfig): Promise<TRes
 		data = form
 	}
 
-	const response = await apiAxiosClient.request<TResult>({
+	const response = await apiAxiosClient.request<TData>({
 		method: config.method,
 		url: config.path,
 		params: config.params,
-		signal: config.signal,
 		data,
 		headers: config.bodyType === "json" ? { "Content-Type": "application/json" } : undefined
 	})

@@ -1,21 +1,15 @@
 import { LinkOutlined, ShoppingCartOutlined } from "@ant-design/icons"
 import { TELEGRAM_LINK } from "@constants/links.constant"
-import { Button, Empty, Flex } from "antd"
-import { DEMO_PLUGINS } from "../../model/constants/demoPlugins.constant"
+import { Button, Flex } from "antd"
+import type { Plugin } from "../../types/plugin"
 import { PluginImageSlider } from "../PluginImageSlider/PluginImageSlider"
 import styles from "./PluginCardDetails.module.scss"
 
 type PluginCardDetailsProps = {
-	id: string
+	plugin: Plugin
 }
 
-export function PluginCardDetails({ id }: PluginCardDetailsProps) {
-	const plugin = DEMO_PLUGINS.find(item => item.id === id)
-
-	if (!plugin) {
-		return <Empty description="Плагин не найден" />
-	}
-
+export function PluginCardDetails({ plugin }: PluginCardDetailsProps) {
 	return (
 		<Flex
 			component="article"

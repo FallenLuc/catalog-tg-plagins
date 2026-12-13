@@ -1,10 +1,9 @@
 // types
-export type { Plugin } from "./types/plugin"
-export type { PluginTag } from "./types/pluginTag"
-export type { PluginImage } from "./types/pluginImage"
+export type { Plugin, PluginImage, PluginTag } from "./types/plugin"
 
-// constants
-export { DEMO_PLUGINS } from "./model/constants/demoPlugins.constant"
+// hooks
+export { usePlugin } from "./api/usePlugin.api"
+export { usePlugins } from "./api/usePlugins.api"
 
 // components
 export { PluginCard } from "./components/PluginCard/PluginCard"
