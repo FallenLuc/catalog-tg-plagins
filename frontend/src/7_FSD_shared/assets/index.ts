@@ -1,9 +1,5 @@
 // icons
 
-
 // images
 
-
-export {
-
-}
+export {}
