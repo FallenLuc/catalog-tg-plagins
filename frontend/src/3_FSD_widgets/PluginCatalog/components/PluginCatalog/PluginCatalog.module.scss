@@ -1,0 +1,19 @@
+.section {
+	height: 100%;
+
+	&:global(.ant-flex) {
+		padding: var(--gap-s);
+	}
+}
+
+.title {
+	color: var(--main-dark);
+
+	font-size: var(--font-size-l);
+}
+
+.listContainer {
+	flex: 1;
+
+	min-height: 0;
+}

@@ -19,6 +19,7 @@ def to_plugin_read(plugin: Plugin) -> PluginRead:
         name=plugin.name,
         description=plugin.description,
         external_url=plugin.external_url,
+        price=plugin.price,
         tags=[TagRead(id=tag.id, text=tag.text) for tag in plugin.tags],
         images=[
             ImageRead(id=image.id, url=f"/media/{quote(image.storage_key, safe='/')}")

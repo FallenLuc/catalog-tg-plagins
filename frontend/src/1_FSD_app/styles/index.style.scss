@@ -11,7 +11,9 @@
 }
 
 .full_h {
-	min-height: 100dvh;
+	height: 100dvh;
+
+	overflow: hidden;
 }
 
 .relative {

@@ -29,7 +29,7 @@ export function Header() {
 					type="primary"
 					icon={<LoginOutlined />}
 				>
-					Войти
+					Админ
 				</Button>
 			</Flex>
 		</AntHeader>

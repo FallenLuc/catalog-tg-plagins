@@ -8,7 +8,7 @@ FCP = "Final Cut Pro"
 RESOLVE = "DaVinci Resolve"
 PREMIERE = "Adobe Premiere Pro"
 
-# Название, описание, редактор, категория.
+# Название, описание, редактор, категория, цена.
 DEMO_PLUGINS = [
     (
         "Film Grain 35",
@@ -16,6 +16,7 @@ DEMO_PLUGINS = [
         "интенсивность можно настроить отдельно для теней и светлых участков.",
         FCP,
         "Плёнка",
+        "990 ₽",
     ),
     (
         "Magnetic Whip",
@@ -23,6 +24,7 @@ DEMO_PLUGINS = [
         "можно подобрать под движение камеры в соседних планах.",
         FCP,
         "Переходы",
+        "1 490 ₽",
     ),
     (
         "Interview Lower Thirds",
@@ -30,6 +32,7 @@ DEMO_PLUGINS = [
         "Длина плашки подстраивается под текст.",
         FCP,
         "Титры",
+        "790 ₽",
     ),
     (
         "Split Screen Studio",
@@ -37,6 +40,7 @@ DEMO_PLUGINS = [
         "Подходит для сравнений и одновременного показа нескольких камер.",
         FCP,
         "Композиция",
+        "1 990 ₽",
     ),
     (
         "Soft Halation",
@@ -44,12 +48,14 @@ DEMO_PLUGINS = [
         "Порог позволяет оставить эффект только на фонарях и бликах.",
         FCP,
         "Плёнка",
+        "990 ₽",
     ),
     (
         "Cutout Callouts",
         "Анимированные выноски со стрелкой и подписью для обзоров техники и обучающих роликов.",
         FCP,
         "Инфографика",
+        "690 ₽",
     ),
     (
         "Room Tone Loop",
@@ -57,6 +63,7 @@ DEMO_PLUGINS = [
         "тишину между репликами после монтажа интервью.",
         FCP,
         "Звук",
+        "590 ₽",
     ),
     (
         "Film Grain 35",
@@ -64,6 +71,7 @@ DEMO_PLUGINS = [
         "Позволяет отдельно подобрать зернистость для ночных и дневных сцен.",
         RESOLVE,
         "Плёнка",
+        "1 490 ₽",
     ),
     (
         "Skin Tone Monitor",
@@ -71,6 +79,7 @@ DEMO_PLUGINS = [
         "в соседних планах при разном освещении.",
         RESOLVE,
         "Цветокоррекция",
+        "Бесплатно",
     ),
     (
         "Highlight Bloom",
@@ -78,6 +87,7 @@ DEMO_PLUGINS = [
         "блики на металле от общего освещения кадра.",
         RESOLVE,
         "Свечение",
+        "990 ₽",
     ),
     (
         "Fusion Map Route",
@@ -85,6 +95,7 @@ DEMO_PLUGINS = [
         "остановки и подписи городов.",
         RESOLVE,
         "Инфографика",
+        "2 490 ₽",
     ),
     (
         "Luma Dissolves",
@@ -92,6 +103,7 @@ DEMO_PLUGINS = [
         "или тёмных участках исходного кадра.",
         RESOLVE,
         "Переходы",
+        "1 190 ₽",
     ),
     (
         "Letterpress Titles",
@@ -99,6 +111,7 @@ DEMO_PLUGINS = [
         "слоёв и регулируемой скоростью появления.",
         RESOLVE,
         "Титры",
+        "1 290 ₽",
     ),
     (
         "Dialogue Presence",
@@ -106,6 +119,7 @@ DEMO_PLUGINS = [
         "и смягчает резкие свистящие согласные в записи голоса.",
         RESOLVE,
         "Звук",
+        "1 490 ₽",
     ),
     (
         "Editorial Lower Thirds",
@@ -113,6 +127,7 @@ DEMO_PLUGINS = [
         "и подпись редактируются прямо в Premiere Pro.",
         PREMIERE,
         "Титры",
+        "890 ₽",
     ),
     (
         "Match Cut Frames",
@@ -120,6 +135,7 @@ DEMO_PLUGINS = [
         "Помогает собрать склейку по форме, положению лица или линии горизонта.",
         PREMIERE,
         "Композиция",
+        "1 990 ₽",
     ),
     (
         "Analog Light Leaks",
@@ -127,6 +143,7 @@ DEMO_PLUGINS = [
         "можно подогнать под склейку или музыкальный акцент.",
         PREMIERE,
         "Плёнка",
+        "890 ₽",
     ),
     (
         "Handheld Transitions",
@@ -134,6 +151,7 @@ DEMO_PLUGINS = [
         "и поворот с настраиваемой амплитудой.",
         PREMIERE,
         "Переходы",
+        "1 190 ₽",
     ),
     (
         "Product Callouts",
@@ -141,6 +159,7 @@ DEMO_PLUGINS = [
         "и обозначение детали с анимированной линией.",
         PREMIERE,
         "Инфографика",
+        "690 ₽",
     ),
     (
         "Night Neon Glow",
@@ -148,6 +167,7 @@ DEMO_PLUGINS = [
         "можно сузить, чтобы не добавлять свечение на лица.",
         PREMIERE,
         "Свечение",
+        "990 ₽",
     ),
     (
         "Podcast Voice Leveler",
@@ -155,6 +175,7 @@ DEMO_PLUGINS = [
         "микрофоны, сохраняя естественные паузы разговора.",
         PREMIERE,
         "Звук",
+        "1 490 ₽",
     ),
 ]
 
@@ -188,7 +209,7 @@ def seed_demo() -> None:
 
         tags_by_text: dict[str, Tag] = {}
 
-        for name, description, editor, category in DEMO_PLUGINS:
+        for name, description, editor, category, price in DEMO_PLUGINS:
             for text in (editor, category):
                 if text not in tags_by_text:
                     tags_by_text[text] = Tag(text=text)
@@ -197,6 +218,7 @@ def seed_demo() -> None:
             plugin = Plugin(
                 name=name,
                 description=description,
+                price=price,
                 tags=[tags_by_text[editor], tags_by_text[category]],
                 images=[
                     PluginImage(storage_key=key, position=position)

@@ -116,6 +116,7 @@
 		"react-router": "^7.9.1",
 		"react-router-dom": "^7.9.1",
 		"slick-carousel": "^1.8.1",
-		"uid": "^2.0.2"
+		"uid": "^2.0.2",
+		"virtua": "^0.56.0"
 	}
 }
