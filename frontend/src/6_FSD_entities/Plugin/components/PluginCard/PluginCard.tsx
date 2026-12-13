@@ -31,7 +31,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
 				<h3 className={styles.title}>
 					<Link
 						className={styles.link}
-						to={routes.plugin.to(String(plugin.id))}
+						to={routes.plugin.to(plugin.id)}
 					>
 						<span className={styles.name}>{plugin.name}</span>
 					</Link>

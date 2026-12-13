@@ -1,4 +1,4 @@
 export type PluginImage = {
-	id: number
+	id: string
 	url: string
 }

@@ -1,4 +1,4 @@
 export type PluginTag = {
-	id: number
+	id: string
 	text: string
 }

@@ -6,7 +6,9 @@
 }
 
 .slide {
-	height: 200px;
+	height: var(--plugin-slide-height, 200px);
+
+	aspect-ratio: var(--plugin-slide-aspect-ratio, auto);
 
 	overflow: hidden;
 
@@ -23,7 +25,9 @@
 }
 
 .placeholder {
-	height: 200px;
+	height: var(--plugin-slide-height, 200px);
+
+	aspect-ratio: var(--plugin-slide-aspect-ratio, auto);
 
 	background-color: var(--light-gray);
 

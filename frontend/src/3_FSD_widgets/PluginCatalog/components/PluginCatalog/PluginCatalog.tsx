@@ -1,6 +1,5 @@
-import { PluginList } from "@entities/Plugin"
+import { DEMO_PLUGINS, PluginList } from "@entities/Plugin"
 import { Flex, Typography } from "antd"
-import { DEMO_PLUGINS } from "../../constants/demoPlugins.constant"
 import styles from "./PluginCatalog.module.scss"
 
 export function PluginCatalog() {
