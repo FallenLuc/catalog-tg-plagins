@@ -3,10 +3,12 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
+from pydantic import Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from catalog_api.db import get_db
+from catalog_api.errors import error_body
 from catalog_api.models import Plugin, Tag
 from catalog_api.schemas import ImageRead, PluginListRead, PluginRead, TagRead
 
@@ -19,6 +21,7 @@ def to_plugin_read(plugin: Plugin) -> PluginRead:
         name=plugin.name,
         description=plugin.description,
         external_url=plugin.external_url,
+        price=plugin.price,
         tags=[TagRead(id=tag.id, text=tag.text) for tag in plugin.tags],
         images=[
             ImageRead(id=image.id, url=f"/media/{quote(image.storage_key, safe='/')}")
@@ -41,14 +44,7 @@ def get_plugin(
 
     if plugin is None:
         return JSONResponse(
-            status_code=404,
-            content={
-                "error": {
-                    "code": "plugin_not_found",
-                    "message": "Плагин не найден.",
-                    "fields": {},
-                }
-            },
+            status_code=404, content=error_body("plugin_not_found", "Плагин не найден.")
         )
 
     return to_plugin_read(plugin)
@@ -58,7 +54,7 @@ def get_plugin(
 def list_plugins(
     db: Annotated[Session, Depends(get_db)],
     q: str = "",
-    tag_id: Annotated[int | None, Query(ge=1)] = None,
+    tag_ids: Annotated[list[Annotated[int, Field(ge=1)]] | None, Query()] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PluginListRead:
@@ -73,8 +69,8 @@ def list_plugins(
             )
         )
 
-    if tag_id is not None:
-        filters.append(Plugin.tags.any(Tag.id == tag_id))
+    if tag_ids:
+        filters.append(Plugin.tags.any(Tag.id.in_(tag_ids)))
 
     count_stmt = select(func.count()).select_from(Plugin).where(*filters)
     total = db.execute(count_stmt).scalar_one()

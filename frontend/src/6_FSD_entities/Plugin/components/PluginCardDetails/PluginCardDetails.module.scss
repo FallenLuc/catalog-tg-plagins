@@ -1,0 +1,46 @@
+.card {
+	--plugin-slide-height: auto;
+	--plugin-slide-aspect-ratio: 16 / 9;
+
+	max-width: 960px;
+
+	overflow: hidden;
+
+	border: 1px solid var(--light-gray);
+	border-radius: 8px;
+
+	background-color: var(--main-light);
+
+	&:global(.ant-flex) {
+		margin: 0 auto;
+	}
+}
+
+.body {
+	&:global(.ant-flex) {
+		padding: var(--gap-m);
+	}
+}
+
+.title {
+	color: var(--main-dark);
+
+	font-size: var(--font-size-xl);
+	font-weight: var(--font-weight-ultra-fat);
+	line-height: var(--font-line-xl);
+}
+
+.price {
+	color: var(--accent-orange);
+
+	font-size: var(--font-size-l);
+
+	font-weight: var(--font-weight-ultra-fat);
+}
+
+.description {
+	color: var(--main-dark);
+
+	font-size: var(--font-size-m);
+	line-height: var(--font-line-l);
+}

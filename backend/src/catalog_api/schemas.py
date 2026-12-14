@@ -16,6 +16,7 @@ class PluginRead(BaseModel):
     name: str
     description: str
     external_url: str | None
+    price: str | None
     tags: list[TagRead]
     images: list[ImageRead]
 

@@ -1,0 +1,84 @@
+.card {
+	position: relative;
+
+	overflow: hidden;
+
+	transition: box-shadow 0.2s ease;
+
+	border: 1px solid var(--light-gray);
+	border-radius: 8px;
+
+	background-color: var(--main-light);
+
+	&:hover {
+		box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+	}
+}
+
+.body {
+	&:global(.ant-flex) {
+		padding: var(--gap-s);
+	}
+}
+
+.title {
+	color: var(--main-dark);
+
+	font-size: var(--font-size-s);
+}
+
+.link {
+	display: block;
+
+	color: inherit;
+
+	&::after {
+		content: "";
+
+		position: absolute;
+		inset: 0;
+	}
+}
+
+.name {
+	display: block;
+
+	overflow: hidden;
+
+	text-overflow: ellipsis;
+
+	white-space: nowrap;
+}
+
+.description {
+	display: -webkit-box;
+
+	overflow: hidden;
+
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.price {
+	color: var(--accent-orange);
+
+	font-weight: var(--font-weight-ultra-fat);
+}
+
+.footer {
+	position: relative;
+	z-index: 1;
+
+	&:global(.ant-flex) {
+		margin-top: auto;
+		padding: 0 var(--gap-s) var(--gap-s);
+	}
+}
+
+.external {
+	margin-right: auto;
+
+	color: var(--main-gray);
+
+	font-size: var(--font-size-xs);
+}
