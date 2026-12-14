@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 
 from catalog_api.errors import error_body
 from catalog_api.frontend import configure_frontend
+from catalog_api.media import configure_media
 from catalog_api.routers.plugins import plugins_router
 from catalog_api.routers.tags import tags_router
 
@@ -47,4 +48,5 @@ api_router.include_router(tags_router)
 api_router.include_router(plugins_router)
 app.include_router(api_router)
 
+configure_media(app)
 configure_frontend(app)

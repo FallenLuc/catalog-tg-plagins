@@ -32,7 +32,8 @@ FROM python:3.12-slim AS runtime
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH" \
-    STATIC_DIR=/app/static
+    STATIC_DIR=/app/static \
+    MEDIA_DIR=/app/media
 
 WORKDIR /app
 
