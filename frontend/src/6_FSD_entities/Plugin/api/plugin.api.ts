@@ -1,16 +1,32 @@
 import { REQUEST_PATHS } from "@api/constants/requestPath.constant"
 import { requestAxios } from "@api/helpers/requestAxios.helper"
-import type { PluginDto, PluginListDto } from "../types/plugin.dto"
+import type { PluginDtoType, PluginListDtoType } from "../types/plugin.dto"
 
-export function getPlugins(): Promise<PluginListDto> {
-	return requestAxios<PluginListDto>({
+export type PluginListQueryType = {
+	search?: string
+	tags?: readonly string[]
+}
+
+export function getPlugins(query: PluginListQueryType = {}): Promise<PluginListDtoType> {
+	const params: Record<string, string | readonly string[]> = {}
+
+	if (query.search) {
+		params.q = query.search
+	}
+
+	if (query.tags && query.tags.length > 0) {
+		params.tag_ids = query.tags
+	}
+
+	return requestAxios<PluginListDtoType>({
 		method: "GET",
-		path: REQUEST_PATHS.plugins.list
+		path: REQUEST_PATHS.plugins.list,
+		params
 	})
 }
 
-export function getPluginById(id: string): Promise<PluginDto> {
-	return requestAxios<PluginDto>({
+export function getPluginById(id: string): Promise<PluginDtoType> {
+	return requestAxios<PluginDtoType>({
 		method: "GET",
 		path: REQUEST_PATHS.plugins.byId(id)
 	})

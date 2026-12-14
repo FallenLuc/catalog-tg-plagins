@@ -1,19 +1,16 @@
-export type PluginImage = {
+import type { TagType } from "@entities/Tag"
+
+export type PluginImageType = {
 	id: string
 	url: string
 }
 
-export type PluginTag = {
-	id: string
-	text: string
-}
-
-export type Plugin = {
+export type PluginType = {
 	id: string
 	name: string
 	description: string
 	external_url: string | null
 	price: string | null
-	tags: PluginTag[]
-	images: PluginImage[]
+	tags: TagType[]
+	images: PluginImageType[]
 }

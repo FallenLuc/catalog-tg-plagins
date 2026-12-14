@@ -1,15 +1,22 @@
-import type { ReducersMapObject } from "@reduxjs/toolkit"
-import { configureStore } from "@reduxjs/toolkit"
-import { type mainStateMap } from "./storeTypes/mainState.map"
+import { catalogFilterReducer, parseCatalogFilterFromSearch } from "@features/CatalogFilter"
+import { combineReducers, configureStore } from "@reduxjs/toolkit"
+import { type MainStateMap } from "./model/storeTypes/mainState.map"
 
-export function createReduxStore(initialState?: mainStateMap) {
-	const rootReducer: ReducersMapObject<mainStateMap> = {}
+export function createReduxStore(initialState?: MainStateMap) {
+	const rootReducer = combineReducers({
+		catalogFilter: catalogFilterReducer
+	})
+
+	const initialFilter =
+		initialState?.catalogFilter ?? parseCatalogFilterFromSearch(window.location.search)
 
 	return configureStore({
-		// @ts-ignore
 		reducer: rootReducer,
 		devTools: __IS_DEV__,
-		preloadedState: initialState,
+		preloadedState: {
+			...initialState,
+			catalogFilter: initialFilter
+		},
 		middleware: getDefaultMiddleware => getDefaultMiddleware({}).concat()
 	})
 }

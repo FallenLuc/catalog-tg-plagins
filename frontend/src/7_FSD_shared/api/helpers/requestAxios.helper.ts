@@ -26,7 +26,7 @@ type WriteRequest =
 
 type RequestConfig = (ReadRequest | WriteRequest) & {
 	path: RequestPath
-	params?: Record<string, string | number | boolean | undefined>
+	params?: Record<string, string | number | boolean | readonly (string | number)[] | undefined>
 }
 
 export async function requestAxios<TData>(config: RequestConfig): Promise<TData> {

@@ -3,6 +3,7 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
+from pydantic import Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
@@ -53,7 +54,7 @@ def get_plugin(
 def list_plugins(
     db: Annotated[Session, Depends(get_db)],
     q: str = "",
-    tag_id: Annotated[int | None, Query(ge=1)] = None,
+    tag_ids: Annotated[list[Annotated[int, Field(ge=1)]] | None, Query()] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> PluginListRead:
@@ -68,8 +69,8 @@ def list_plugins(
             )
         )
 
-    if tag_id is not None:
-        filters.append(Plugin.tags.any(Tag.id == tag_id))
+    if tag_ids:
+        filters.append(Plugin.tags.any(Tag.id.in_(tag_ids)))
 
     count_stmt = select(func.count()).select_from(Plugin).where(*filters)
     total = db.execute(count_stmt).scalar_one()

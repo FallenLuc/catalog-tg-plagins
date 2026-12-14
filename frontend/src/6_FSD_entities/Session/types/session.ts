@@ -1,5 +1,5 @@
-import type { Role } from "./role"
+import type { RoleType } from "./role"
 
-export type Session = {
-	role: Role
+export type SessionType = {
+	role: RoleType
 }

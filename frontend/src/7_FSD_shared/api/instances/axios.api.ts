@@ -19,6 +19,9 @@ export const apiAxiosClient = axios.create({
 	timeout: 10_000,
 	headers: {
 		Accept: "application/json"
+	},
+	paramsSerializer: {
+		indexes: null
 	}
 })
 

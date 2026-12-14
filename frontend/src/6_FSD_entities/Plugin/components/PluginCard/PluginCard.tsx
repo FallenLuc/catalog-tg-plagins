@@ -3,12 +3,12 @@ import { routes } from "@config/router"
 import { TELEGRAM_LINK } from "@constants/links.constant"
 import { Button, Flex } from "antd"
 import { Link } from "react-router-dom"
-import type { Plugin } from "../../types/plugin"
+import type { PluginType } from "../../types/plugin"
 import { PluginImageSlider } from "../PluginImageSlider/PluginImageSlider"
 import styles from "./PluginCard.module.scss"
 
 type PluginCardProps = {
-	plugin: Plugin
+	plugin: PluginType
 }
 
 export function PluginCard({ plugin }: PluginCardProps) {

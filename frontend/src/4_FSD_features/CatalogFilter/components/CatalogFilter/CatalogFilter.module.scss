@@ -1,0 +1,28 @@
+.filter {
+	&:global(.ant-flex) {
+		align-items: center;
+	}
+}
+
+.search {
+	width: 280px;
+}
+
+.tags {
+	min-width: 220px;
+}
+
+// На маленьких экранах поиск и выбор тегов выстраиваем вертикально.
+@media (width <= 767px) {
+	.filter {
+		&:global(.ant-flex) {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	.search,
+	.tags {
+		width: 100%;
+	}
+}

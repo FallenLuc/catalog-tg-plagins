@@ -1,5 +1,5 @@
 // types
-export type { Plugin, PluginImage, PluginTag } from "./types/plugin"
+export type { PluginType, PluginImageType } from "./types/plugin"
 
 // hooks
 export { usePlugin } from "./api/usePlugin.api"

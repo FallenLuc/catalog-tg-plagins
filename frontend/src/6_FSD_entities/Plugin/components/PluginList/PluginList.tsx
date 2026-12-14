@@ -4,7 +4,7 @@ import { Empty } from "antd"
 import classNames from "classnames"
 import { VList } from "virtua"
 import { chunk } from "../../model/helpers/chunk.helper"
-import type { Plugin } from "../../types/plugin"
+import type { PluginType } from "../../types/plugin"
 import { PluginCard } from "../PluginCard/PluginCard"
 import styles from "./PluginList.module.scss"
 
@@ -25,7 +25,7 @@ const COLUMN_CLASSES: Record<number, string> = {
 }
 
 type PluginListProps = {
-	plugins: Plugin[]
+	plugins: PluginType[]
 }
 
 export function PluginList({ plugins }: PluginListProps) {

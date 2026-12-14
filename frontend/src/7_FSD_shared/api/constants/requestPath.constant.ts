@@ -9,6 +9,9 @@ export const REQUEST_PATHS = {
 	plugins: {
 		list: "/plugins",
 		byId: (id: string) => `/plugins/${id}` as const
+	},
+	tags: {
+		list: "/tags"
 	}
 } as const
 

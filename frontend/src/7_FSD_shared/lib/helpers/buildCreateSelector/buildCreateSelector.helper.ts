@@ -1,14 +1,14 @@
 import { createSelector } from "@reduxjs/toolkit"
-import type { mainStateMap } from "@store/storeTypes/mainState.map"
+import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
 import { useSelector } from "react-redux"
 
-type selectorType<T> = (state: mainStateMap) => T
+type selectorType<T> = (state: MainStateMap) => T
 type reselectFuncType<T, L, Args extends any[]> = (state: T, ...args: Args) => L
 type hookType<L, Args extends any[]> = (...args: Args) => L
 
 type resultType<L, Args extends any[]> = [
 	hookType<L, Args>,
-	(...args: Args) => (state: mainStateMap) => L
+	(...args: Args) => (state: MainStateMap) => L
 ]
 
 /**

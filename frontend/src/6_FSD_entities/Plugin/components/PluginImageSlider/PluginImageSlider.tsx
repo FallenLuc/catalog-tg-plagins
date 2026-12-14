@@ -1,10 +1,10 @@
 import { PictureOutlined } from "@ant-design/icons"
 import { Carousel, Flex } from "antd"
-import type { PluginImage } from "../../types/plugin"
+import type { PluginImageType } from "../../types/plugin"
 import styles from "./PluginImageSlider.module.scss"
 
 type PluginImageSliderProps = {
-	images: PluginImage[]
+	images: PluginImageType[]
 	name: string
 }
 

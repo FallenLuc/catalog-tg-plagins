@@ -1,4 +1,4 @@
-import { type appDispatchType } from "@store/storeTypes/appStoreType"
+import { type AppDispatchType } from "@store/model/storeTypes/appStoreType"
 import { useDispatch } from "react-redux"
 
-export const useAppDispatch = useDispatch.withTypes<appDispatchType>()
+export const useAppDispatch = useDispatch.withTypes<AppDispatchType>()

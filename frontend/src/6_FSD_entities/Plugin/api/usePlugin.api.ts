@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { QUERY_KEYS } from "../model/constants/queryKeys.constant"
+import { QUERY_KEYS } from "@api/constants/queryKeys.constant"
 import { mapPlugin } from "../model/helpers/mapPlugin.helper"
 import { getPluginById } from "./plugin.api"
 

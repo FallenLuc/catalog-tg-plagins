@@ -1,12 +1,12 @@
 import { LinkOutlined, ShoppingCartOutlined } from "@ant-design/icons"
 import { TELEGRAM_LINK } from "@constants/links.constant"
 import { Button, Flex } from "antd"
-import type { Plugin } from "../../types/plugin"
+import type { PluginType } from "../../types/plugin"
 import { PluginImageSlider } from "../PluginImageSlider/PluginImageSlider"
 import styles from "./PluginCardDetails.module.scss"
 
 type PluginCardDetailsProps = {
-	plugin: Plugin
+	plugin: PluginType
 }
 
 export function PluginCardDetails({ plugin }: PluginCardDetailsProps) {

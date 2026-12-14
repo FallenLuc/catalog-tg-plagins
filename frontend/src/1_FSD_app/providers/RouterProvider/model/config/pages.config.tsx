@@ -1,5 +1,5 @@
 import type { RouteId } from "@config/router"
-import type { Role } from "@entities/Session"
+import type { RoleType } from "@entities/Session"
 import { CatalogPage } from "@pages/CatalogPage"
 import { ForbiddenPage } from "@pages/ForbiddenPage"
 import { NotFoundPage } from "@pages/NotFoundPage"
@@ -8,7 +8,7 @@ import { type ComponentType } from "react"
 
 export type PageConfig = {
 	Page: ComponentType
-	allowedRoles?: readonly [Role, ...Role[]]
+	allowedRoles?: readonly [RoleType, ...RoleType[]]
 }
 
 export const pagesConfig = {

@@ -1,32 +1,26 @@
-import type { PluginDto, PluginImageDto, PluginListDto, PluginTagDto } from "../../types/plugin.dto"
-import type { Plugin, PluginImage, PluginTag } from "../../types/plugin"
+import { mapTag } from "@entities/Tag"
+import type { PluginDtoType, PluginImageDtoType, PluginListDtoType } from "../../types/plugin.dto"
+import type { PluginImageType, PluginType } from "../../types/plugin"
 
-function mapPluginImage(dto: PluginImageDto): PluginImage {
+function mapPluginImage(dto: PluginImageDtoType): PluginImageType {
 	return {
 		id: String(dto.id),
 		url: dto.url
 	}
 }
 
-function mapPluginTag(dto: PluginTagDto): PluginTag {
-	return {
-		id: String(dto.id),
-		text: dto.text
-	}
-}
-
-export function mapPlugin(dto: PluginDto): Plugin {
+export function mapPlugin(dto: PluginDtoType): PluginType {
 	return {
 		id: String(dto.id),
 		name: dto.name,
 		description: dto.description,
 		external_url: dto.external_url,
 		price: dto.price,
-		tags: dto.tags.map(mapPluginTag),
+		tags: dto.tags.map(mapTag),
 		images: dto.images.map(mapPluginImage)
 	}
 }
 
-export function mapPluginList(dto: PluginListDto): Plugin[] {
+export function mapPluginList(dto: PluginListDtoType): PluginType[] {
 	return dto.items.map(mapPlugin)
 }

@@ -1,10 +1,18 @@
 import { PluginList, usePlugins } from "@entities/Plugin"
+import {
+	CatalogFilter,
+	useDebouncedCatalogFilter,
+	useCatalogFilterUrlSync
+} from "@features/CatalogFilter"
 import { Loader } from "@ui/Loader"
 import { Alert, Flex, Typography } from "antd"
 import styles from "./PluginCatalog.module.scss"
 
 export function PluginCatalog() {
-	const { data: plugins, isPending, isError, error } = usePlugins()
+	const debouncedFilter = useDebouncedCatalogFilter()
+	useCatalogFilterUrlSync(debouncedFilter)
+
+	const { data: plugins, isPending, isError, error } = usePlugins(debouncedFilter)
 
 	return (
 		<Flex
@@ -19,6 +27,8 @@ export function PluginCatalog() {
 			>
 				Каталог плагинов
 			</Typography.Title>
+
+			<CatalogFilter />
 
 			<div className={styles.listContainer}>
 				{isPending ?

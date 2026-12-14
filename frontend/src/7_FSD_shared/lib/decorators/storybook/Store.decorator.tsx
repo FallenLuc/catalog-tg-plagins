@@ -1,14 +1,14 @@
 import { type DeepPartial } from "@customTypes/global.types"
 import { StoreProvider } from "@providers/StoreProvider"
-import type { mainStateMap } from "@store/storeTypes/mainState.map"
+import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
 import type { Decorator } from "@storybook/react"
 
-export const StoreDecorator = (initialState: DeepPartial<mainStateMap>): Decorator => {
+export const StoreDecorator = (initialState: DeepPartial<MainStateMap>): Decorator => {
 	return Story => {
-		const state: DeepPartial<mainStateMap> = initialState
+		const state: DeepPartial<MainStateMap> = initialState
 
 		return (
-			<StoreProvider initialState={state as mainStateMap}>
+			<StoreProvider initialState={state as MainStateMap}>
 				<Story />
 			</StoreProvider>
 		)
