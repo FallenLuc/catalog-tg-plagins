@@ -14,3 +14,9 @@ export type PluginType = {
 	tags: TagType[]
 	images: PluginImageType[]
 }
+
+export type PluginListType = {
+	items: PluginType[]
+	total: number
+	pageSize: number
+}

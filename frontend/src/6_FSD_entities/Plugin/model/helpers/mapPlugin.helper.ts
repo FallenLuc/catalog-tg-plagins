@@ -1,6 +1,6 @@
 import { mapTag } from "@entities/Tag"
 import type { PluginDtoType, PluginImageDtoType, PluginListDtoType } from "../../types/plugin.dto"
-import type { PluginImageType, PluginType } from "../../types/plugin"
+import type { PluginImageType, PluginListType, PluginType } from "../../types/plugin"
 
 function mapPluginImage(dto: PluginImageDtoType): PluginImageType {
 	return {
@@ -21,6 +21,10 @@ export function mapPlugin(dto: PluginDtoType): PluginType {
 	}
 }
 
-export function mapPluginList(dto: PluginListDtoType): PluginType[] {
-	return dto.items.map(mapPlugin)
+export function mapPluginList(dto: PluginListDtoType): PluginListType {
+	return {
+		items: dto.items.map(mapPlugin),
+		total: dto.total,
+		pageSize: dto.page_size
+	}
 }

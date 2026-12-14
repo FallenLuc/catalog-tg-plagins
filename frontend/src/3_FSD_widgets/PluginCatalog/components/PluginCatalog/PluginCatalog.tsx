@@ -1,6 +1,7 @@
 import { PluginList, usePlugins } from "@entities/Plugin"
 import {
 	CatalogFilter,
+	CatalogPagination,
 	useDebouncedCatalogFilter,
 	useCatalogFilterUrlSync
 } from "@features/CatalogFilter"
@@ -40,8 +41,13 @@ export function PluginCatalog() {
 						showIcon
 						type="error"
 					/>
-				:	<PluginList plugins={plugins ?? []} />}
+				:	<PluginList plugins={plugins?.items ?? []} />}
 			</div>
+
+			<CatalogPagination
+				pageSize={plugins?.pageSize ?? 0}
+				total={plugins?.total ?? 0}
+			/>
 		</Flex>
 	)
 }

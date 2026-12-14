@@ -7,9 +7,10 @@ export { catalogFilterReducer, useCatalogFilterActions } from "./model/slice/cat
 
 // selectors
 export {
-	useCatalogFilter,
-	useSearch,
-	useSelectedTags
+	useCatalogFilterSelect,
+	useCatalogPluginSearchSelect,
+	useCatalogPluginSelectedTagsSelect,
+	useCatalogPluginPageSelect
 } from "./model/selectors/catalogFilter.selectors"
 
 // hooks
@@ -24,3 +25,4 @@ export {
 
 // components
 export { CatalogFilter } from "./components/CatalogFilter/CatalogFilter"
+export { CatalogPagination } from "./components/CatalogPagination/CatalogPagination"

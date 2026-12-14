@@ -2,12 +2,15 @@ import { SearchOutlined } from "@ant-design/icons"
 import { TagSelect, useTags } from "@entities/Tag"
 import { Flex, Input } from "antd"
 import { useCatalogFilterActions } from "../../model/slice/catalogFilter.slice"
-import { useSearch, useSelectedTags } from "../../model/selectors/catalogFilter.selectors"
+import {
+	useCatalogPluginSearchSelect,
+	useCatalogPluginSelectedTagsSelect
+} from "../../model/selectors/catalogFilter.selectors"
 import styles from "./CatalogFilter.module.scss"
 
 export function CatalogFilter() {
-	const search = useSearch()
-	const selectedTags = useSelectedTags()
+	const search = useCatalogPluginSearchSelect()
+	const selectedTags = useCatalogPluginSelectedTagsSelect()
 	const { setSearch, setTags } = useCatalogFilterActions()
 	const { data: tags, isPending: isTagsPending } = useTags()
 

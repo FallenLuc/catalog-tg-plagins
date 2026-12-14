@@ -4,7 +4,8 @@ import type { CatalogFilterStateMap } from "../storeTypes/catalogFilterState.map
 
 const initialState: CatalogFilterStateMap = {
 	search: "",
-	tags: []
+	tags: [],
+	page: 1
 }
 
 export const catalogFilterSlice = buildSlice({
@@ -13,9 +14,14 @@ export const catalogFilterSlice = buildSlice({
 	reducers: {
 		setSearch(state, action: PayloadAction<string>) {
 			state.search = action.payload
+			state.page = 1
 		},
 		setTags(state, action: PayloadAction<string[]>) {
 			state.tags = action.payload
+			state.page = 1
+		},
+		setPage(state, action: PayloadAction<number>) {
+			state.page = action.payload
 		}
 	}
 })

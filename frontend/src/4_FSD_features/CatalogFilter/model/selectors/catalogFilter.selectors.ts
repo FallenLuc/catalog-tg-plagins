@@ -4,11 +4,22 @@ import type { CatalogFilterStateMap } from "../storeTypes/catalogFilterState.map
 
 const selectCatalogFilterState = (state: MainStateMap): CatalogFilterStateMap => state.catalogFilter
 
-export const [useSearch] = buildCreateSelector([selectCatalogFilterState], filter => filter.search)
+export const [useCatalogPluginSearchSelect] = buildCreateSelector(
+	[selectCatalogFilterState],
+	filter => filter.search
+)
 
-export const [useSelectedTags] = buildCreateSelector(
+export const [useCatalogPluginSelectedTagsSelect] = buildCreateSelector(
 	[selectCatalogFilterState],
 	filter => filter.tags
 )
 
-export const [useCatalogFilter] = buildCreateSelector([selectCatalogFilterState], filter => filter)
+export const [useCatalogPluginPageSelect] = buildCreateSelector(
+	[selectCatalogFilterState],
+	filter => filter.page
+)
+
+export const [useCatalogFilterSelect] = buildCreateSelector(
+	[selectCatalogFilterState],
+	filter => filter
+)

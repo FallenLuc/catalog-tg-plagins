@@ -6,9 +6,10 @@ import { getPlugins, type PluginListQueryType } from "./plugin.api"
 export function usePlugins(query: PluginListQueryType = {}) {
 	const search = query.search ?? ""
 	const tags = query.tags ?? []
+	const page = query.page ?? 1
 
 	return useQuery({
-		queryKey: QUERY_KEYS.plugins.list(search, tags),
+		queryKey: QUERY_KEYS.plugins.list(search, tags, page),
 		queryFn: () => getPlugins(query),
 		select: mapPluginList,
 		staleTime: Infinity

@@ -5,6 +5,7 @@ import type { PluginDtoType, PluginListDtoType } from "../types/plugin.dto"
 export type PluginListQueryType = {
 	search?: string
 	tags?: readonly string[]
+	page?: number
 }
 
 export function getPlugins(query: PluginListQueryType = {}): Promise<PluginListDtoType> {
@@ -16,6 +17,10 @@ export function getPlugins(query: PluginListQueryType = {}): Promise<PluginListD
 
 	if (query.tags && query.tags.length > 0) {
 		params.tag_ids = query.tags
+	}
+
+	if (query.page && query.page > 1) {
+		params.page = String(query.page)
 	}
 
 	return requestAxios<PluginListDtoType>({
