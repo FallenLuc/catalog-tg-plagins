@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from catalog_api.errors import AccessError, error_body
 from catalog_api.frontend import configure_frontend
 from catalog_api.media import configure_media
+from catalog_api.routers.admin_tags import admin_tags_router
 from catalog_api.routers.auth import auth_router
 from catalog_api.routers.plugins import plugins_router
 from catalog_api.routers.tags import tags_router
@@ -54,15 +55,11 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/health", include_in_schema=False)
-def health_root() -> dict[str, str]:
-    """Liveness-эндпоинт для внешних проверок, которые стучат в корневой `/health`."""
-    return {"status": "ok"}
-
-
 api_router.include_router(tags_router)
+api_router.include_router(admin_tags_router)
 api_router.include_router(plugins_router)
 api_router.include_router(auth_router)
+
 app.include_router(api_router)
 
 configure_media(app)
