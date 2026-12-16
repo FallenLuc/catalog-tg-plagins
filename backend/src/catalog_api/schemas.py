@@ -1,6 +1,8 @@
 import re
+from typing import Annotated
+from urllib.parse import urlparse
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 
 class TagRead(BaseModel):
@@ -53,9 +55,53 @@ class PluginRead(BaseModel):
     name: str
     description: str
     external_url: str | None
-    price: str | None
+    price: str
     tags: list[TagRead]
     images: list[ImageRead]
+
+
+class PluginWrite(BaseModel):
+    name: str
+    description: str
+    external_url: str | None
+    price: str | None
+    tag_ids: list[Annotated[int, Field(ge=1)]]
+
+    @field_validator("name")
+    @classmethod
+    def normalize_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Название плагина не может быть пустым.")
+        return value
+
+    @field_validator("external_url")
+    @classmethod
+    def validate_external_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if not value:
+            return None
+        parsed = urlparse(value)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            raise ValueError("Ссылка должна быть абсолютным http/https URL.")
+        return value
+
+    @field_validator("price")
+    @classmethod
+    def normalize_price(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Цена обязательна.")
+        return value
+
+    @field_validator("tag_ids")
+    @classmethod
+    def validate_tag_ids(cls, value: list[int]) -> list[int]:
+        if len(value) != len(set(value)):
+            raise ValueError("ID тегов не должны повторяться.")
+        return value
 
 
 class PluginListRead(BaseModel):
