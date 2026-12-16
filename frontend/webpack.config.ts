@@ -24,7 +24,7 @@ export default (env: buildEnvType): Configuration => {
 		isAnalyze: env.isAnalyze === "true",
 		port: resolveDevPort(readEnvValue(envLocal, "DEV_PORT", "8081")),
 		proxyTarget: resolveProxyTarget(
-			readEnvValue(envLocal, "DEV_PROXY_TARGET", "http://127.0.0.1:8000")
+			readEnvValue(envLocal, "DEV_PROXY_TARGET", "http://127.0.0.1:8082")
 		),
 		project: "frontend"
 	}

@@ -1,4 +1,5 @@
 import { buildCreateSelector } from "@helpers/buildCreateSelector/buildCreateSelector.helper"
+import { buildSelector } from "@helpers/buildSelector/buildSelector.helper"
 import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
 import type { CatalogFilterStateMap } from "../storeTypes/catalogFilterState.map"
 
@@ -19,7 +20,4 @@ export const [useCatalogPluginPageSelect] = buildCreateSelector(
 	filter => filter.page
 )
 
-export const [useCatalogFilterSelect] = buildCreateSelector(
-	[selectCatalogFilterState],
-	filter => filter
-)
+export const [useCatalogFilterSelect] = buildSelector(selectCatalogFilterState)

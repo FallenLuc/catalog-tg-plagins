@@ -44,6 +44,6 @@ COPY --from=frontend-build /src/frontend/build /app/static
 
 USER app
 
-EXPOSE 8000
+EXPOSE 8082
 
-CMD ["uvicorn", "catalog_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "catalog_api.main:app", "--host", "0.0.0.0", "--port", "8082"]

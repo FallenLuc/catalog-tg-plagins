@@ -54,6 +54,12 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/health", include_in_schema=False)
+def health_root() -> dict[str, str]:
+    """Liveness-эндпоинт для внешних проверок, которые стучат в корневой `/health`."""
+    return {"status": "ok"}
+
+
 api_router.include_router(tags_router)
 api_router.include_router(plugins_router)
 api_router.include_router(auth_router)

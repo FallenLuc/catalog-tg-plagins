@@ -3,7 +3,7 @@ import { type buildOptionsType } from "./types/config"
 
 export function devServerWebpack({
 	port = 8081,
-	proxyTarget = "http://127.0.0.1:8000"
+	proxyTarget = "http://127.0.0.1:8082"
 }: buildOptionsType): DevServerConfiguration {
 	return {
 		port,

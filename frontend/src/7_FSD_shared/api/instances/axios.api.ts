@@ -1,17 +1,38 @@
 import axios from "axios"
 
 import { API_BASE_URL } from "../constants/requestPath.constant"
+import { ApiError } from "../errors/ApiError.error"
 
-function getErrorMessage(error: unknown): string {
-	if (axios.isAxiosError<{ error?: { message?: string } }>(error)) {
-		return error.response?.data?.error?.message ?? error.message
+type ErrorBody = {
+	error?: {
+		code?: string
+		message?: string
+		fields?: Record<string, string>
+	}
+}
+
+function toApiError(error: unknown): ApiError {
+	if (axios.isAxiosError<ErrorBody>(error)) {
+		const body = error.response?.data?.error
+
+		if (error.response) {
+			return new ApiError(body?.message ?? error.message, {
+				status: error.response.status,
+				code: body?.code,
+				fields: body?.fields
+			})
+		}
+
+		return new ApiError(error.message, {
+			networkCode: error.code
+		})
 	}
 
 	if (error instanceof Error) {
-		return error.message
+		return new ApiError(error.message)
 	}
 
-	return "Ошибка запроса"
+	return new ApiError("Ошибка запроса")
 }
 
 export const apiAxiosClient = axios.create({
@@ -27,5 +48,5 @@ export const apiAxiosClient = axios.create({
 
 apiAxiosClient.interceptors.response.use(
 	response => response,
-	error => Promise.reject(new Error(getErrorMessage(error)))
+	error => Promise.reject(toApiError(error))
 )

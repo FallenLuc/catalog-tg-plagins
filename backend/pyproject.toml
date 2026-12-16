@@ -38,7 +38,7 @@ line-length = 100
 select = ["E", "F", "I", "UP"]
 
 [tool.poe.tasks]
-dev = "uvicorn catalog_api.main:app --reload --port 8000"
+dev = "uvicorn catalog_api.main:app --reload --port 8082"
 test = "pytest -q"
 lint = "ruff check ."
 format = "ruff format ."
