@@ -1,8 +1,8 @@
 import re
-from typing import Annotated
+from typing import Annotated, Self
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class TagRead(BaseModel):
@@ -50,6 +50,17 @@ class ImageRead(BaseModel):
     url: str
 
 
+class ImageRef(BaseModel):
+    id: int | None = None
+    file_index: int | None = None
+
+    @model_validator(mode="after")
+    def check_exactly_one(self) -> Self:
+        if (self.id is None) == (self.file_index is None):
+            raise ValueError("Укажите ровно одно: id или file_index.")
+        return self
+
+
 class PluginRead(BaseModel):
     id: int
     name: str
@@ -64,8 +75,9 @@ class PluginWrite(BaseModel):
     name: str
     description: str
     external_url: str | None
-    price: str | None
+    price: str
     tag_ids: list[Annotated[int, Field(ge=1)]]
+    images: list[ImageRef]
 
     @field_validator("name")
     @classmethod

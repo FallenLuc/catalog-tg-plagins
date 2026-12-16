@@ -3,7 +3,7 @@ from fastapi import APIRouter, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from catalog_api.errors import AccessError, error_body
+from catalog_api.errors import AccessError, error_body, validation_fields
 from catalog_api.frontend import configure_frontend
 from catalog_api.media import configure_media
 from catalog_api.routers.admin_tags import admin_tags_router
@@ -20,16 +20,13 @@ api_router = APIRouter(prefix="/api")
 async def validation_exception_handler(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
-    fields: dict[str, str] = {}
-
-    for err in exc.errors():
-        loc = [str(part) for part in err.get("loc", []) if part not in ("body", "query", "path")]
-        key = ".".join(loc) or "request"
-        fields[key] = str(err.get("msg", "Некорректное значение"))
-
     return JSONResponse(
         status_code=422,
-        content=error_body("validation_error", "Некорректные данные запроса.", fields),
+        content=error_body(
+            "validation_error",
+            "Некорректные данные запроса.",
+            validation_fields(exc.errors()),
+        ),
     )
 
 
