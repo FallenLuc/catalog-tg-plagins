@@ -68,7 +68,7 @@ def get_tag_by_id(
 def delete_tag(
     tag_id: int,
     db: Annotated[Session, Depends(get_db)],
-) -> Response | JSONResponse:
+) -> Response:
     tag = db.get(Tag, tag_id)
     if tag is None:
         return JSONResponse(status_code=404, content=error_body("tag_not_found", "Тег не найден."))

@@ -156,7 +156,7 @@ def update_plugin(
 def delete_plugin(
     plugin_id: int,
     db: Annotated[Session, Depends(get_db)],
-) -> Response | JSONResponse:
+) -> Response:
     plugin = load_plugin(db, plugin_id)
     if plugin is None:
         return JSONResponse(
