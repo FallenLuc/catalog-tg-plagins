@@ -39,7 +39,7 @@ class Plugin(Base):
     name: Mapped[str] = mapped_column(Text)
     description: Mapped[str] = mapped_column(Text)
     external_url: Mapped[str | None] = mapped_column(Text)
-    price: Mapped[str | None] = mapped_column(Text)
+    price: Mapped[str] = mapped_column(Text)
 
     tags: Mapped[list[Tag]] = relationship(secondary=plugin_tags, order_by="Tag.text")
     images: Mapped[list[PluginImage]] = relationship(
