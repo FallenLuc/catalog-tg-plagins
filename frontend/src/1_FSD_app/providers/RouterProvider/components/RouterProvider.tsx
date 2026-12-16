@@ -1,5 +1,4 @@
 import { type RouteId, routes } from "@config/router"
-import { ROLES } from "@entities/Session"
 import { useRoutes } from "react-router"
 import type { RouteObject } from "react-router-dom"
 import { SiteLayout } from "../../../layouts/SiteLayout"
@@ -9,14 +8,17 @@ import { RequireRole } from "./RoleProvider"
 function buildPageRoute(id: RouteId): RouteObject {
 	const { Page, allowedRoles }: PageConfig = pagesConfig[id]
 
+	const element =
+		allowedRoles ?
+			<RequireRole allow={allowedRoles}>
+				<Page />
+			</RequireRole>
+		:	<Page />
+
 	return {
 		id,
 		path: routes[id].path,
-		element: (
-			<RequireRole allow={allowedRoles || [ROLES.Guest]}>
-				<Page />
-			</RequireRole>
-		)
+		element
 	}
 }
 

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AgentCommitMessageProject"><![CDATA[{
+  "mode": "CUSTOM",
+  "instruction": "Пиши короткий текст коммита на английском языке.\nФормат коммита MDT-/d+ - текст\nгде /d/d/d- номер задачи из $GIT_BRANCH_NAME"
+}]]></component>
   <component name="IssueNavigationConfiguration">
     <option name="links">
       <list>

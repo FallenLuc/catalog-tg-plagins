@@ -4,6 +4,7 @@ export const REQUEST_PATHS = {
 	health: "/health",
 	auth: {
 		login: "/auth/login",
+		logout: "/auth/logout",
 		session: "/auth/session"
 	},
 	plugins: {
