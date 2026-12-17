@@ -15,6 +15,15 @@
 	}
 }
 
+.actions {
+	display: flex;
+	position: absolute;
+	z-index: 2;
+	top: var(--gap-xs);
+	right: var(--gap-xs);
+	gap: var(--gap-xs);
+}
+
 .body {
 	&:global(.ant-flex) {
 		padding: var(--gap-s);

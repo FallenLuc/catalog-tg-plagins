@@ -21,12 +21,9 @@ export function TagsListModal({
 		<Modal
 			maskTransitionName=""
 			open={open}
-			styles={{
-				mask: { zIndex: Z_INDEX.modal },
-				wrapper: { zIndex: Z_INDEX.modal }
-			}}
 			title="Теги"
 			footer={null}
+			zIndex={Z_INDEX.modal}
 			onCancel={onClose}
 			transitionName=""
 		>

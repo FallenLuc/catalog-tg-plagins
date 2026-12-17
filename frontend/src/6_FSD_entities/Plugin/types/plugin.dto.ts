@@ -21,3 +21,14 @@ export type PluginListDtoType = {
 	page_size: number
 	total: number
 }
+
+export type PluginImageWriteDtoType = { id: number } | { file_index: number }
+
+export type PluginWriteDtoType = {
+	name: string
+	description: string
+	external_url: string | null
+	price: string
+	tag_ids: number[]
+	images: PluginImageWriteDtoType[]
+}

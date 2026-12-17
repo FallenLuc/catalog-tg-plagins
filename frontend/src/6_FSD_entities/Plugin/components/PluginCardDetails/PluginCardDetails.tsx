@@ -1,21 +1,25 @@
 import { LinkOutlined, ShoppingCartOutlined } from "@ant-design/icons"
 import { TELEGRAM_LINK } from "@constants/links.constant"
 import { Button, Flex } from "antd"
+import type { ReactNode } from "react"
 import type { PluginType } from "../../types/plugin"
 import { PluginImageSlider } from "../PluginImageSlider/PluginImageSlider"
 import styles from "./PluginCardDetails.module.scss"
 
 type PluginCardDetailsProps = {
 	plugin: PluginType
+	actions?: ReactNode
 }
 
-export function PluginCardDetails({ plugin }: PluginCardDetailsProps) {
+export function PluginCardDetails({ plugin, actions }: PluginCardDetailsProps) {
 	return (
 		<Flex
 			component="article"
 			vertical
 			className={styles.card}
 		>
+			{actions && <div className={styles.actions}>{actions}</div>}
+
 			<PluginImageSlider
 				images={plugin.images}
 				name={plugin.name}

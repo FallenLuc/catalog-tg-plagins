@@ -3,7 +3,9 @@ export const API_ERROR_CODES = {
 	authRequired: "auth_required",
 	originForbidden: "origin_forbidden",
 	tagTextConflict: "tag_text_conflict",
-	tagNotFound: "tag_not_found"
+	tagNotFound: "tag_not_found",
+	pluginNotFound: "plugin_not_found",
+	fileTooLarge: "file_too_large"
 } as const
 
 export type ApiErrorCode = string

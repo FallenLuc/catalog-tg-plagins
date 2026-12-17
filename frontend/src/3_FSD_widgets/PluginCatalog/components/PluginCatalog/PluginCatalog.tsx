@@ -5,6 +5,7 @@ import {
 	useDebouncedCatalogFilter,
 	useCatalogFilterUrlSync
 } from "@features/CatalogFilter"
+import { PluginCardActions } from "@features/PluginCrud"
 import { Loader } from "@ui/Loader"
 import { Alert, Flex, Typography } from "antd"
 import styles from "./PluginCatalog.module.scss"
@@ -41,7 +42,11 @@ export function PluginCatalog() {
 						showIcon
 						type="error"
 					/>
-				:	<PluginList plugins={plugins?.items ?? []} />}
+				:	<PluginList
+						plugins={plugins?.items ?? []}
+						renderActions={plugin => <PluginCardActions plugin={plugin} />}
+					/>
+				}
 			</div>
 
 			<CatalogPagination

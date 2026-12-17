@@ -2,6 +2,8 @@
 	--plugin-slide-height: auto;
 	--plugin-slide-aspect-ratio: 16 / 9;
 
+	position: relative;
+
 	max-width: 960px;
 
 	overflow: hidden;
@@ -14,6 +16,15 @@
 	&:global(.ant-flex) {
 		margin: 0 auto;
 	}
+}
+
+.actions {
+	display: flex;
+	position: absolute;
+	z-index: 2;
+	top: var(--gap-xs);
+	right: var(--gap-xs);
+	gap: var(--gap-xs);
 }
 
 .body {

@@ -37,11 +37,8 @@ export function DeleteTagButton({ tag }: DeleteTagButtonProps) {
 				okButtonProps={{ danger: true }}
 				okText="Удалить"
 				open={open}
-				styles={{
-					mask: { zIndex: Z_INDEX.modalOverlay },
-					wrapper: { zIndex: Z_INDEX.modalOverlay }
-				}}
 				title="Удалить тег"
+				zIndex={Z_INDEX.modalOverlay}
 				onCancel={() => setOpen(false)}
 				onOk={handleConfirm}
 			>

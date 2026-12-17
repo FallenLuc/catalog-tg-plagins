@@ -42,12 +42,9 @@ export function TagFormModal({
 			destroyOnHidden
 			maskTransitionName=""
 			open={open}
-			styles={{
-				mask: { zIndex: Z_INDEX.modalOverlay },
-				wrapper: { zIndex: Z_INDEX.modalOverlay }
-			}}
 			title={title}
 			footer={null}
+			zIndex={Z_INDEX.modalOverlay}
 			onCancel={onClose}
 			transitionName=""
 		>
