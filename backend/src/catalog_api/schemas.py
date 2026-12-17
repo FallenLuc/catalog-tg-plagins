@@ -14,9 +14,8 @@ class AdminTagRead(TagRead):
     telegram_channel_id: str | None
 
 
-class TagFields(BaseModel):
-    text: str
-    telegram_channel_id: str | None = None
+class _TagValidators:
+    """Общие валидаторы полей тега для create/update-схем."""
 
     @field_validator("text")
     @classmethod
@@ -37,11 +36,13 @@ class TagFields(BaseModel):
         return value
 
 
-class TagCreate(TagFields):
-    pass
+class TagCreate(_TagValidators, BaseModel):
+    text: str
+    telegram_channel_id: str | None = None
 
 
-class TagUpdate(TagFields):
+class TagUpdate(_TagValidators, BaseModel):
+    text: str
     telegram_channel_id: str | None
 
 

@@ -1,3 +1,7 @@
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+
 def error_body(code: str, message: str, fields: dict[str, str] | None = None) -> dict[str, object]:
     return {
         "error": {
@@ -8,7 +12,7 @@ def error_body(code: str, message: str, fields: dict[str, str] | None = None) ->
     }
 
 
-def validation_fields(errors: list[dict]) -> dict[str, str]:
+def validation_fields(errors: Sequence[Mapping[str, Any]]) -> dict[str, str]:
     fields: dict[str, str] = {}
 
     for err in errors:

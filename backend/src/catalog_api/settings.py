@@ -39,4 +39,6 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    return Settings()
+    # Обязательные поля заполняются pydantic-settings из переменных окружения,
+    # поэтому конструктор без аргументов валиден (pyright об этом не знает).
+    return Settings()  # pyright: ignore[reportCallIssue]

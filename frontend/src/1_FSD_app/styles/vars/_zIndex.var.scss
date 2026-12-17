@@ -1,0 +1,12 @@
+// Иерархия слоёв (z-index) — от нижнего к верхнему.
+// Для модальных окон antd значения подставляются через `styles.mask/wrapper`
+// (см. `@constants/zIndex.constant`).
+:root {
+	--z-base: 1;
+	--z-raised: 10;
+	--z-sticky: 100;
+	--z-dropdown: 1000;
+	--z-modal: 1100;
+	--z-modal-overlay: 1200;
+	--z-notification: 2000;
+}

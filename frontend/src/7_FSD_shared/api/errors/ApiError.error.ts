@@ -1,7 +1,9 @@
 export const API_ERROR_CODES = {
 	invalidCredentials: "invalid_credentials",
 	authRequired: "auth_required",
-	originForbidden: "origin_forbidden"
+	originForbidden: "origin_forbidden",
+	tagTextConflict: "tag_text_conflict",
+	tagNotFound: "tag_not_found"
 } as const
 
 export type ApiErrorCode = string

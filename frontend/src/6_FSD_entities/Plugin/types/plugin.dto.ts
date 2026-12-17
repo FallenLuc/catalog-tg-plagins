@@ -10,7 +10,7 @@ export type PluginDtoType = {
 	name: string
 	description: string
 	external_url: string | null
-	price: string | null
+	price: string
 	tags: TagDtoType[]
 	images: PluginImageDtoType[]
 }

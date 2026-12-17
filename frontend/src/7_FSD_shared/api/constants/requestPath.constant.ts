@@ -13,6 +13,10 @@ export const REQUEST_PATHS = {
 	},
 	tags: {
 		list: "/tags"
+	},
+	adminTags: {
+		create: "/admin/tags",
+		byId: (id: string) => `/admin/tags/${id}` as const
 	}
 } as const
 

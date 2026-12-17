@@ -49,6 +49,8 @@ def image_error(message: str) -> JSONResponse:
 def detect_image_extension(data: bytes) -> str | None:
     try:
         with Image.open(io.BytesIO(data)) as img:
+            if img.format is None:
+                return None
             return ALLOWED_IMAGE_FORMATS.get(img.format)
     except Exception:
         return None
