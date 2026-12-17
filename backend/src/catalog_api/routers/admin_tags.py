@@ -73,8 +73,8 @@ def delete_tag(
     if tag is None:
         return JSONResponse(status_code=404, content=error_body("tag_not_found", "Тег не найден."))
 
-    with db.begin():
-        db.delete(tag)
+    db.delete(tag)
+    db.commit()
 
     return Response(status_code=204)
 
@@ -96,10 +96,10 @@ def create_tag(
         )
 
     tag = Tag(text=body.text, telegram_channel_id=body.telegram_channel_id)
-    with db.begin():
-        db.add(tag)
-        db.flush()
-        tag_id = tag.id
+    db.add(tag)
+    db.flush()
+    tag_id = tag.id
+    db.commit()
 
     return AdminTagRead(id=tag_id, text=body.text, telegram_channel_id=body.telegram_channel_id)
 
@@ -124,8 +124,8 @@ def update_tag(
             content=error_body("tag_text_conflict", "Тег с таким названием уже существует."),
         )
 
-    with db.begin():
-        tag.text = body.text
-        tag.telegram_channel_id = body.telegram_channel_id
+    tag.text = body.text
+    tag.telegram_channel_id = body.telegram_channel_id
+    db.commit()
 
     return AdminTagRead(id=tag_id, text=body.text, telegram_channel_id=body.telegram_channel_id)

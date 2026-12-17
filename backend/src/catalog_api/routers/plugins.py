@@ -74,12 +74,17 @@ def create_plugin(
             PluginImage(storage_key=key, position=position) for position, key in enumerate(keys)
         ],
     )
-    with db.begin():
-        db.add(plugin)
-        db.flush()
-        plugin_id = plugin.id
+    db.add(plugin)
+    db.flush()
+    plugin_id = plugin.id
+    db.commit()
 
-    return to_plugin_read(load_plugin(db, plugin_id))
+    created = load_plugin(db, plugin_id)
+    if created is None:
+        return JSONResponse(
+            status_code=500, content=error_body("internal_error", "Внутренняя ошибка сервера.")
+        )
+    return to_plugin_read(created)
 
 
 @plugins_router.put(
@@ -135,17 +140,22 @@ def update_plugin(
         else:
             final_images.append(PluginImage(storage_key=next(new_keys), position=position))
 
-    with db.begin():
-        plugin.name = body.name
-        plugin.description = body.description
-        plugin.external_url = body.external_url
-        plugin.price = body.price
-        plugin.tags = tags
-        plugin.images = final_images
+    plugin.name = body.name
+    plugin.description = body.description
+    plugin.external_url = body.external_url
+    plugin.price = body.price
+    plugin.tags = tags
+    plugin.images = final_images
+    db.commit()
 
     delete_image_files(removed_keys)
 
-    return to_plugin_read(load_plugin(db, plugin_id))
+    updated = load_plugin(db, plugin_id)
+    if updated is None:
+        return JSONResponse(
+            status_code=500, content=error_body("internal_error", "Внутренняя ошибка сервера.")
+        )
+    return to_plugin_read(updated)
 
 
 @plugins_router.delete(
@@ -165,8 +175,8 @@ def delete_plugin(
 
     storage_keys = [img.storage_key for img in plugin.images]
 
-    with db.begin():
-        db.delete(plugin)
+    db.delete(plugin)
+    db.commit()
 
     delete_image_files(storage_keys)
 

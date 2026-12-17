@@ -1,6 +1,6 @@
 import { REQUEST_PATHS } from "@api/constants/requestPath.constant"
 import { requestAxios } from "@api/helpers/requestAxios.helper"
-import type { PluginDtoType, PluginListDtoType } from "../types/plugin.dto"
+import type { PluginDtoType, PluginListDtoType, PluginWriteDtoType } from "../types/plugin.dto"
 
 export type PluginListQueryType = {
 	search?: string
@@ -33,6 +33,38 @@ export function getPlugins(query: PluginListQueryType = {}): Promise<PluginListD
 export function getPluginById(id: string): Promise<PluginDtoType> {
 	return requestAxios<PluginDtoType>({
 		method: "GET",
+		path: REQUEST_PATHS.plugins.byId(id)
+	})
+}
+
+export function createPlugin(
+	body: PluginWriteDtoType,
+	files: readonly File[]
+): Promise<PluginDtoType> {
+	return requestAxios<PluginDtoType>({
+		method: "POST",
+		bodyType: "multipart",
+		path: REQUEST_PATHS.plugins.create,
+		body: { payload: body, files }
+	})
+}
+
+export function updatePlugin(
+	id: string,
+	body: PluginWriteDtoType,
+	files: readonly File[]
+): Promise<PluginDtoType> {
+	return requestAxios<PluginDtoType>({
+		method: "PUT",
+		bodyType: "multipart",
+		path: REQUEST_PATHS.plugins.byId(id),
+		body: { payload: body, files }
+	})
+}
+
+export function deletePlugin(id: string): Promise<void> {
+	return requestAxios<void>({
+		method: "DELETE",
 		path: REQUEST_PATHS.plugins.byId(id)
 	})
 }

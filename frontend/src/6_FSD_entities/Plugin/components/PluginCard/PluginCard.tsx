@@ -2,6 +2,7 @@ import { ShoppingCartOutlined } from "@ant-design/icons"
 import { routes } from "@config/router"
 import { TELEGRAM_LINK } from "@constants/links.constant"
 import { Button, Flex } from "antd"
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import type { PluginType } from "../../types/plugin"
 import { PluginImageSlider } from "../PluginImageSlider/PluginImageSlider"
@@ -9,15 +10,18 @@ import styles from "./PluginCard.module.scss"
 
 type PluginCardProps = {
 	plugin: PluginType
+	actions?: ReactNode
 }
 
-export function PluginCard({ plugin }: PluginCardProps) {
+export function PluginCard({ plugin, actions }: PluginCardProps) {
 	return (
 		<Flex
 			component="article"
 			vertical
 			className={styles.card}
 		>
+			{actions && <div className={styles.actions}>{actions}</div>}
+
 			<PluginImageSlider
 				images={plugin.images}
 				name={plugin.name}

@@ -57,7 +57,11 @@ def resolve_tags(db: Session, tag_ids: list[int]) -> list[Tag] | JSONResponse:
 
 
 def save_new_images(files: list[UploadFile], file_refs: list[ImageRef]) -> list[str] | JSONResponse:
-    file_indexes = [ref.file_index for ref in file_refs]
+    file_indexes: list[int] = []
+    for ref in file_refs:
+        if ref.file_index is None:
+            return image_error("Каждое новое изображение должно ссылаться на загруженный файл.")
+        file_indexes.append(ref.file_index)
 
     error = check_files_used_once(file_indexes, len(files))
     if error is not None:
@@ -71,8 +75,8 @@ def save_new_images(files: list[UploadFile], file_refs: list[ImageRef]) -> list[
         )
 
     keys: list[str] = []
-    for ref in file_refs:
-        data = files[ref.file_index].file.read()
+    for file_index in file_indexes:
+        data = files[file_index].file.read()
 
         if len(data) > MAX_IMAGE_BYTES:
             return JSONResponse(

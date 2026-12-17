@@ -9,10 +9,15 @@ export const REQUEST_PATHS = {
 	},
 	plugins: {
 		list: "/plugins",
+		create: "/plugins",
 		byId: (id: string) => `/plugins/${id}` as const
 	},
 	tags: {
 		list: "/tags"
+	},
+	adminTags: {
+		create: "/admin/tags",
+		byId: (id: string) => `/admin/tags/${id}` as const
 	}
 } as const
 

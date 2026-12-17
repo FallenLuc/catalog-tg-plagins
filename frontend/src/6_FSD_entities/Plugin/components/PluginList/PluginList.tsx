@@ -2,6 +2,7 @@ import { type BreakpointName } from "@constants/breakpoints.constant"
 import { useBreakpoint } from "@hooks/useBreakpoint.hook"
 import { Empty } from "antd"
 import classNames from "classnames"
+import type { ReactNode } from "react"
 import { VList } from "virtua"
 import { chunk } from "../../model/helpers/chunk.helper"
 import type { PluginType } from "../../types/plugin"
@@ -26,9 +27,10 @@ const COLUMN_CLASSES: Record<number, string> = {
 
 type PluginListProps = {
 	plugins: PluginType[]
+	renderActions?: (plugin: PluginType) => ReactNode
 }
 
-export function PluginList({ plugins }: PluginListProps) {
+export function PluginList({ plugins, renderActions }: PluginListProps) {
 	const breakpoint = useBreakpoint()
 	const columns = COLUMNS_BY_BREAKPOINT[breakpoint]
 
@@ -50,6 +52,7 @@ export function PluginList({ plugins }: PluginListProps) {
 						<PluginCard
 							key={plugin.id}
 							plugin={plugin}
+							actions={renderActions?.(plugin)}
 						/>
 					))}
 				</div>
