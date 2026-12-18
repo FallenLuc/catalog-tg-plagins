@@ -11,7 +11,7 @@ type ErrorBody = {
 	}
 }
 
-function toApiError(error: unknown): ApiError {
+export function toApiError(error: unknown): ApiError {
 	if (axios.isAxiosError<ErrorBody>(error)) {
 		const body = error.response?.data?.error
 

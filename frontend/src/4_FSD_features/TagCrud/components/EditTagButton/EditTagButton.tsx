@@ -4,7 +4,7 @@ import { type TagType, useAdminTag } from "@entities/Tag"
 import { useQueryClient } from "@tanstack/react-query"
 import { Button } from "antd"
 import { useState } from "react"
-import { useTagCrud } from "../../model/hooks/useTagCrud.hook"
+import { useTagCrud } from "../../model/hooks/useTagCrud/useTagCrud.hook"
 import { TagFormModal } from "../TagFormModal/TagFormModal"
 
 type EditTagButtonProps = {

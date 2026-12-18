@@ -1,7 +1,7 @@
 import type { TagWriteDtoType } from "@entities/Tag"
 import { Alert, Button, Flex, Form, Input } from "antd"
 import { Controller, useForm } from "react-hook-form"
-import { getTagCrudErrorMessage } from "../../model/helpers/tagCrudError.helper"
+import { getTagCrudErrorMessage } from "../../model/helpers/tagCrudError/tagCrudError.helper"
 
 const EMPTY_VALUES: TagWriteDtoType = {
 	text: "",

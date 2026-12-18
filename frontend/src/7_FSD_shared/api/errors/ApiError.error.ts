@@ -25,6 +25,7 @@ export class ApiError extends Error {
 
 	constructor(message: string, details: ApiErrorDetails = {}) {
 		super(message)
+		Object.setPrototypeOf(this, ApiError.prototype)
 		this.name = "ApiError"
 		this.status = details.status
 		this.code = details.code

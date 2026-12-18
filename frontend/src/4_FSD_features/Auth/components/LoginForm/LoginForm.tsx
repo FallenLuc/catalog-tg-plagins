@@ -1,7 +1,7 @@
 import type { LoginCredentials } from "@processes/Authorization"
 import { Alert, Button, Flex, Form, Input } from "antd"
 import { Controller, useForm } from "react-hook-form"
-import { getLoginErrorMessage } from "../../model/helpers/authError.helper"
+import { getLoginErrorMessage } from "../../model/helpers/authError/authError.helper"
 
 type LoginFormValues = LoginCredentials
 

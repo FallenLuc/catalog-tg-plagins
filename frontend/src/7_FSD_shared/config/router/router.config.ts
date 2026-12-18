@@ -1,5 +1,5 @@
 import { generatePath } from "react-router-dom"
-import { dynamicRoute, staticRoute } from "./helpers/getRoute.helper"
+import { dynamicRoute, staticRoute } from "./helpers/getRoute/getRoute.helper"
 
 export const routes = {
 	catalog: staticRoute("/"),

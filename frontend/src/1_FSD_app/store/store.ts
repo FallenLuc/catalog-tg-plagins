@@ -1,4 +1,5 @@
-import { catalogFilterReducer, parseCatalogFilterFromSearch } from "@features/CatalogFilter"
+import { parseCatalogFilterFromSearch } from "@features/CatalogFilter/model/helpers/catalogFilterUrl/catalogFilterUrl.helper"
+import { catalogFilterReducer } from "@features/CatalogFilter/model/slice/catalogFilterSlice/catalogFilter.slice"
 import { combineReducers, configureStore } from "@reduxjs/toolkit"
 import { type MainStateMap } from "./model/storeTypes/mainState.map"
 

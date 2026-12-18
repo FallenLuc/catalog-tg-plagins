@@ -3,8 +3,8 @@ import { Z_INDEX } from "@constants/zIndex.constant"
 import type { PluginType } from "@entities/Plugin"
 import { Button, message, Modal, Typography } from "antd"
 import { useState } from "react"
-import { getPluginCrudErrorMessage } from "../../model/helpers/pluginCrudError.helper"
-import { usePluginCrud } from "../../model/hooks/usePluginCrud.hook"
+import { getPluginCrudErrorMessage } from "../../model/helpers/pluginCrudError/pluginCrudError.helper"
+import { usePluginCrud } from "../../model/hooks/usePluginCrud/usePluginCrud.hook"
 
 type DeletePluginButtonProps = {
 	plugin: PluginType

@@ -2,7 +2,7 @@ import { LoginOutlined, LogoutOutlined, ReloadOutlined } from "@ant-design/icons
 import { useAuthorization } from "@processes/Authorization"
 import { Button, message } from "antd"
 import { useState } from "react"
-import { getLogoutErrorMessage } from "../../model/helpers/authError.helper"
+import { getLogoutErrorMessage } from "../../model/helpers/authError/authError.helper"
 import { LoginModal } from "../LoginModal/LoginModal"
 
 export function AuthButton() {
