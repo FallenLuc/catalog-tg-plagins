@@ -1,4 +1,4 @@
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makeSession } from "../../mocks/session.mock"
 import { ROLES } from "../../constant/ROLES"
@@ -14,7 +14,7 @@ const getSessionMock = jest.mocked(getSession)
 describe("useSessionQuery", () => {
 	it("возвращает текущую сессию", async () => {
 		getSessionMock.mockResolvedValue(makeSession(ROLES.Admin))
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useSessionQuery(), { wrapper })
 

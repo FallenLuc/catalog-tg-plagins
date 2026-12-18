@@ -1,7 +1,7 @@
 import { QUERY_KEYS } from "@api/constants/queryKeys.constant"
 import { createPlugin, deletePlugin, updatePlugin } from "@entities/Plugin"
 import { makePluginDto, makePluginWriteDto } from "@entities/Plugin/mocks/plugin.mock"
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { act, renderHook, waitFor } from "@testing-library/react"
 import { usePluginCrud } from "./usePluginCrud.hook"
 
@@ -26,7 +26,7 @@ describe("usePluginCrud", () => {
 		const body = makePluginWriteDto()
 		const files = [new File(["x"], "a.png", { type: "image/png" })]
 		createPluginMock.mockResolvedValue(makePluginDto())
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => usePluginCrud(), { wrapper })
@@ -43,7 +43,7 @@ describe("usePluginCrud", () => {
 		const body = makePluginWriteDto()
 		const files = [new File(["x"], "a.png", { type: "image/png" })]
 		updatePluginMock.mockResolvedValue(makePluginDto())
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => usePluginCrud(), { wrapper })
@@ -58,7 +58,7 @@ describe("usePluginCrud", () => {
 
 	it("deletePlugin вызывает api и инвалидирует список", async () => {
 		deletePluginMock.mockResolvedValue(undefined)
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => usePluginCrud(), { wrapper })

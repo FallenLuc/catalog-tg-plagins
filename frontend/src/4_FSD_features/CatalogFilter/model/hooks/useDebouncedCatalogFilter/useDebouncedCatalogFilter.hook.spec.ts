@@ -1,4 +1,4 @@
-import { makeStoreWrapper } from "@mocks/renderWithStore"
+import { withStore } from "@decorators/testing/Store.decorator"
 import { act, renderHook } from "@testing-library/react"
 import { makeCatalogFilter } from "../../../mocks/catalogFilter.mock"
 import { catalogFilterActions } from "../../slice/catalogFilterSlice/catalogFilter.slice"
@@ -14,7 +14,7 @@ describe("useDebouncedCatalogFilter", () => {
 	})
 
 	it("возвращает фильтр и обновляет его после задержки", () => {
-		const { store, wrapper } = makeStoreWrapper({
+		const { store, wrapper } = withStore({
 			catalogFilter: makeCatalogFilter({ search: "a", tags: [], page: 1 })
 		})
 
@@ -36,7 +36,7 @@ describe("useDebouncedCatalogFilter", () => {
 	})
 
 	it("учитывает переданную задержку", () => {
-		const { store, wrapper } = makeStoreWrapper({
+		const { store, wrapper } = withStore({
 			catalogFilter: makeCatalogFilter({ search: "a", tags: [], page: 1 })
 		})
 

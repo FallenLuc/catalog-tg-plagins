@@ -1,4 +1,4 @@
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makeAdminTagDto } from "../../mocks/tag.mock"
 import { getAdminTagById } from "../tag/tag.api"
@@ -14,7 +14,7 @@ describe("useAdminTag", () => {
 	it("возвращает тег с telegram_channel_id", async () => {
 		const dto = makeAdminTagDto({ telegram_channel_id: "123" })
 		getAdminTagByIdMock.mockResolvedValue(dto)
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useAdminTag("42", true), { wrapper })
 
@@ -25,7 +25,7 @@ describe("useAdminTag", () => {
 	})
 
 	it("не запрашивает, когда enabled=false", () => {
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		renderHook(() => useAdminTag("42", false), { wrapper })
 

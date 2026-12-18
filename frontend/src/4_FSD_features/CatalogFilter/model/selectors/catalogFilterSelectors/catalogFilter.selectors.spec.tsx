@@ -1,4 +1,4 @@
-import { makeStoreWrapper } from "@mocks/renderWithStore"
+import { withStore } from "@decorators/testing/Store.decorator"
 import { renderHook } from "@testing-library/react"
 import { makeCatalogFilter } from "../../../mocks/catalogFilter.mock"
 import {
@@ -9,7 +9,7 @@ import {
 } from "./catalogFilter.selectors"
 
 const filter = makeCatalogFilter({ search: "abc", tags: ["1", "2"], page: 3 })
-const { wrapper } = makeStoreWrapper({ catalogFilter: filter })
+const { wrapper } = withStore({ catalogFilter: filter })
 
 describe("селекторы catalogFilter", () => {
 	it("выбирает search", () => {

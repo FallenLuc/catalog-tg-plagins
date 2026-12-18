@@ -1,6 +1,6 @@
 import { QUERY_KEYS } from "@api/constants/queryKeys.constant"
 import { useSessionQuery } from "@entities/Session"
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { act, renderHook } from "@testing-library/react"
 import { loginRequest } from "../../../api/login/login.api"
 import { logoutRequest } from "../../../api/logout/logout.api"
@@ -36,7 +36,7 @@ describe("useAuthorization", () => {
 
 	it("определяет админа по роли сессии", () => {
 		mockSession("admin")
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useAuthorization(), { wrapper })
 
@@ -47,7 +47,7 @@ describe("useAuthorization", () => {
 
 	it("определяет гостя по роли сессии", () => {
 		mockSession("guest")
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useAuthorization(), { wrapper })
 
@@ -59,7 +59,7 @@ describe("useAuthorization", () => {
 	it("login вызывает loginRequest и кладёт сессию в кеш", async () => {
 		mockSession("guest")
 		loginRequestMock.mockResolvedValue({ role: "admin" })
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 
 		const { result } = renderHook(() => useAuthorization(), { wrapper })
 
@@ -75,7 +75,7 @@ describe("useAuthorization", () => {
 	it("logout вызывает logoutRequest и сбрасывает сессию в гостя", async () => {
 		mockSession("admin")
 		logoutRequestMock.mockResolvedValue(undefined)
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 
 		const { result } = renderHook(() => useAuthorization(), { wrapper })
 

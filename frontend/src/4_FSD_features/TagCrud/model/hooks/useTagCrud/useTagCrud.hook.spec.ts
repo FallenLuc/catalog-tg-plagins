@@ -1,7 +1,7 @@
 import { QUERY_KEYS } from "@api/constants/queryKeys.constant"
 import { createTag, deleteTag, updateTag } from "@entities/Tag"
 import { makeAdminTagDto, makeTagWriteDto } from "@entities/Tag/mocks/tag.mock"
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { act, renderHook, waitFor } from "@testing-library/react"
 import { useTagCrud } from "./useTagCrud.hook"
 
@@ -25,7 +25,7 @@ describe("useTagCrud", () => {
 	it("createTag вызывает api и инвалидирует теги и плагины", async () => {
 		const body = makeTagWriteDto()
 		createTagMock.mockResolvedValue(makeAdminTagDto())
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => useTagCrud(), { wrapper })
@@ -42,7 +42,7 @@ describe("useTagCrud", () => {
 	it("updateTag передаёт id и инвалидирует кеш", async () => {
 		const body = makeTagWriteDto()
 		updateTagMock.mockResolvedValue(makeAdminTagDto())
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => useTagCrud(), { wrapper })
@@ -57,7 +57,7 @@ describe("useTagCrud", () => {
 
 	it("deleteTag вызывает api и инвалидирует кеш", async () => {
 		deleteTagMock.mockResolvedValue(undefined)
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 		const invalidateSpy = jest.spyOn(queryClient, "invalidateQueries")
 
 		const { result } = renderHook(() => useTagCrud(), { wrapper })

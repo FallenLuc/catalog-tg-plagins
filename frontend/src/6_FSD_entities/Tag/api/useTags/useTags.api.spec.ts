@@ -1,4 +1,4 @@
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makeTag, makeTagDto } from "../../mocks/tag.mock"
 import { getTags } from "../tag/tag.api"
@@ -13,7 +13,7 @@ const getTagsMock = jest.mocked(getTags)
 describe("useTags", () => {
 	it("возвращает отмапленные теги", async () => {
 		getTagsMock.mockResolvedValue([makeTagDto(), makeTagDto({ id: 2, text: "Второй" })])
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useTags(), { wrapper })
 

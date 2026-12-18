@@ -2,11 +2,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import type { ReactNode } from "react"
 
 /**
- * Обёртка для `renderHook` (и RTL) с чистым `QueryClient`.
- * Возвращает и сам `queryClient`, чтобы в тестах можно было проверить кеш
- * (getQueryData / invalidate / setQueryData) после работы хука.
+ * Декоратор с чистым `QueryClient` для TanStack Query.
+ * Возвращает и сам `queryClient`, чтобы в тесте можно было греть/чистить кеш.
  */
-export function makeQueryClientWrapper() {
+export function withQueryClient() {
 	const queryClient = new QueryClient({
 		defaultOptions: { queries: { retry: false } }
 	})

@@ -30,7 +30,6 @@
 
 			"@decorators/*": ["./src/7_FSD_shared/lib/decorators/*"],
 			"@helpers/*": ["./src/7_FSD_shared/lib/helpers/*"],
-			"@mocks/*": ["./src/7_FSD_shared/lib/mocks/*"],
 			"@hooks/*": ["./src/7_FSD_shared/lib/hooks/*"]
 		}
 	}

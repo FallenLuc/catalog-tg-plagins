@@ -1,5 +1,5 @@
 import { QUERY_KEYS } from "@api/constants/queryKeys.constant"
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makePluginList, makePluginListDto } from "../../mocks/plugin.mock"
 import { getPlugins } from "../plugin/plugin.api"
@@ -14,7 +14,7 @@ const getPluginsMock = jest.mocked(getPlugins)
 describe("usePlugins", () => {
 	it("запрашивает с фильтром и возвращает отмапленный список", async () => {
 		getPluginsMock.mockResolvedValue(makePluginListDto({ total: 5 }))
-		const { wrapper, queryClient } = makeQueryClientWrapper()
+		const { wrapper, queryClient } = withQueryClient()
 
 		const { result } = renderHook(() => usePlugins({ search: "a", tags: ["1"], page: 2 }), {
 			wrapper

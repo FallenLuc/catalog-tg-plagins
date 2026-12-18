@@ -53,6 +53,7 @@ const config: JestConfigWithTsJest = {
 	moduleNameMapper: {
 		"\\.svg$": "<rootDir>/config/jest/mocks/jestSvg.mock.tsx",
 		"(\\.jpg|\\.png)$": "<rootDir>/config/jest/mocks/jestImage.mock.tsx",
+		"^virtua$": "<rootDir>/config/jest/mocks/jestVirtua.mock.tsx",
 		"\\.(s?css|less)$": "identity-obj-proxy",
 		...pathsToModuleNameMapper(compilerOptions.paths, {
 			prefix: "<rootDir>/"

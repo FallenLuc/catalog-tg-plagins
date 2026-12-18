@@ -1,4 +1,4 @@
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makePluginDto } from "../../mocks/plugin.mock"
 import { getPluginById } from "../plugin/plugin.api"
@@ -14,7 +14,7 @@ describe("useAdminPlugin", () => {
 	it("возвращает исходный dto без маппинга", async () => {
 		const dto = makePluginDto()
 		getPluginByIdMock.mockResolvedValue(dto)
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => useAdminPlugin("42", true), { wrapper })
 
@@ -25,7 +25,7 @@ describe("useAdminPlugin", () => {
 	})
 
 	it("не запрашивает, когда enabled=false", () => {
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		renderHook(() => useAdminPlugin("42", false), { wrapper })
 
@@ -33,7 +33,7 @@ describe("useAdminPlugin", () => {
 	})
 
 	it("не запрашивает при пустом id", () => {
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		renderHook(() => useAdminPlugin("", true), { wrapper })
 

@@ -1,4 +1,4 @@
-import { makeQueryClientWrapper } from "@mocks/renderWithQueryClient"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
 import { renderHook, waitFor } from "@testing-library/react"
 import { makePlugin, makePluginDto } from "../../mocks/plugin.mock"
 import { getPluginById } from "../plugin/plugin.api"
@@ -13,7 +13,7 @@ const getPluginByIdMock = jest.mocked(getPluginById)
 describe("usePlugin", () => {
 	it("возвращает отмапленный плагин", async () => {
 		getPluginByIdMock.mockResolvedValue(makePluginDto())
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		const { result } = renderHook(() => usePlugin("42"), { wrapper })
 
@@ -24,7 +24,7 @@ describe("usePlugin", () => {
 	})
 
 	it("не запрашивает при пустом id", () => {
-		const { wrapper } = makeQueryClientWrapper()
+		const { wrapper } = withQueryClient()
 
 		renderHook(() => usePlugin(""), { wrapper })
 
