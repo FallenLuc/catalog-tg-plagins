@@ -3,7 +3,7 @@ import { webpackStorybookConfig } from "./webpackStorybook.config.ts"
 
 const config: StorybookConfig = {
 	stories: ["../../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-	staticDirs: ["../../public"],
+	staticDirs: ["public"],
 	addons: ["@storybook/addon-webpack5-compiler-swc", "@chromatic-com/storybook"],
 	framework: {
 		name: "@storybook/react-webpack5",

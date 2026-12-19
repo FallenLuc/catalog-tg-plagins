@@ -128,7 +128,7 @@
 	},
 	"msw": {
 		"workerDirectory": [
-			"public"
+			"config/storybook/public"
 		]
 	}
 }
