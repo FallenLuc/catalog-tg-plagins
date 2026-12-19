@@ -1,6 +1,6 @@
 import { getTags } from "@entities/Tag/api/tag/tag.api"
 import { makeTagDto } from "@entities/Tag/mocks/tag.mock"
-import { renderWithProviders } from "@decorators/testing/renderWithProviders"
+import { renderWithProviders } from "@helpers/renderWithProviders/renderWithProviders.helper"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import PluginForm from "./PluginForm"
 

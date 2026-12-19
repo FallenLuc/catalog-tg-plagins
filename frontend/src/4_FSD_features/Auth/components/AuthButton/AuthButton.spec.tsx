@@ -1,4 +1,4 @@
-import { renderWithProviders } from "@decorators/testing/renderWithProviders"
+import { renderWithProviders } from "@helpers/renderWithProviders/renderWithProviders.helper"
 import { useAuthorization } from "@processes/Authorization"
 import { fireEvent, screen } from "@testing-library/react"
 import { AuthButton } from "./AuthButton"

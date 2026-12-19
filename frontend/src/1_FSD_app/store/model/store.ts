@@ -1,7 +1,7 @@
 import { parseCatalogFilterFromSearch } from "@features/CatalogFilter/model/helpers/catalogFilterUrl/catalogFilterUrl.helper"
 import { catalogFilterReducer } from "@features/CatalogFilter/model/slice/catalogFilterSlice/catalogFilter.slice"
 import { combineReducers, configureStore } from "@reduxjs/toolkit"
-import { type MainStateMap } from "./model/storeTypes/mainState.map"
+import { type MainStateMap } from "./storeTypes/mainState.map"
 
 export function createReduxStore(initialState?: MainStateMap) {
 	const rootReducer = combineReducers({

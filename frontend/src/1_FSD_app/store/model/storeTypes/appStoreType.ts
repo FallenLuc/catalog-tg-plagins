@@ -1,4 +1,4 @@
-import type { createReduxStore } from "../../store"
+import type { createReduxStore } from "../store"
 
 export type AppStoreType = ReturnType<typeof createReduxStore>
 

@@ -1,6 +1,6 @@
 import { buildCreateSelector } from "@helpers/buildCreateSelector/buildCreateSelector.helper"
 import { buildSelector } from "@helpers/buildSelector/buildSelector.helper"
-import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
+import type { MainStateMap } from "@store"
 import type { CatalogFilterStateMap } from "../../storeTypes/catalogFilterState.map"
 
 const selectCatalogFilterState = (state: MainStateMap): CatalogFilterStateMap => state.catalogFilter

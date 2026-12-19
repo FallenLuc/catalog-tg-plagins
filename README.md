@@ -65,6 +65,13 @@ uv run poe db_down          # остановить PostgreSQL
 
 [Контракт API и примеры JSON](docs/api.md) · [Архитектура фронтенда](docs/frontend.md) · [Архитектура бэкенда](docs/backend.md)
 
+## Storybook и Chromatic
+
+UI-кит компонентов живёт в Storybook, а визуальные регрессии и ревью — в Chromatic:
+
+[![Storybook](https://img.shields.io/badge/Storybook-master-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://master--6b25b2aed36f31e5be2961c3.chromatic.com)
+[![Chromatic](https://img.shields.io/badge/Chromatic-master-FC521F?style=for-the-badge&logo=chromatic&logoColor=white)](https://www.chromatic.com/library?appId=6b25b2aed36f31e5be2961c3&branch=master)
+
 ## Запуск в Docker
 
 Образ собирается из корня репозитория: фронтенд компилируется внутри контейнера,

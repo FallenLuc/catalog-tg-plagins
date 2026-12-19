@@ -34,7 +34,9 @@ export function AuthButton() {
 				disabled
 				loading
 				type="primary"
-			/>
+			>
+				Загрузка
+			</Button>
 		)
 	}
 

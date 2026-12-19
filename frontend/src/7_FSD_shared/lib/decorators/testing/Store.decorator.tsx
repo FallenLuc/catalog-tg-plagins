@@ -1,6 +1,6 @@
 import type { DeepPartial } from "@customTypes/global.types"
-import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
-import { createReduxStore } from "@store/store"
+import type { MainStateMap } from "@store"
+import { createReduxStore } from "@store"
 import type { ReactNode } from "react"
 import { Provider } from "react-redux"
 

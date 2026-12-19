@@ -12,6 +12,7 @@
 			"@app/*": ["./src/1_FSD_app/*"],
 			"@providers/*": ["./src/1_FSD_app/providers/*"],
 			"@store/*": ["./src/1_FSD_app/store/*"],
+			"@store": ["./src/1_FSD_app/store"],
 			"@styles/*": ["./src/1_FSD_app/styles/*"],
 
 			"@pages/*": ["./src/2_FSD_pages/*"],

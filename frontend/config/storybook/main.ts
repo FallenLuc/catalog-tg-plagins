@@ -1,13 +1,10 @@
 import type { StorybookConfig } from "@storybook/react-webpack5"
-import { webpackStorybookConfig } from "./webpackStorybook.config"
+import { webpackStorybookConfig } from "./webpackStorybook.config.ts"
 
 const config: StorybookConfig = {
-	stories: ["../../**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-	addons: [
-		"@storybook/addon-webpack5-compiler-swc",
-		"@chromatic-com/storybook",
-		"storybook-addon-mock"
-	],
+	stories: ["../../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+	staticDirs: ["../../public"],
+	addons: ["@storybook/addon-webpack5-compiler-swc", "@chromatic-com/storybook"],
 	framework: {
 		name: "@storybook/react-webpack5",
 		options: {}
@@ -17,8 +14,7 @@ const config: StorybookConfig = {
 			transform: {
 				react: {
 					runtime: "automatic"
-				},
-				reactCompiler: { isDev: true }
+				}
 			}
 		}
 	}),

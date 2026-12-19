@@ -1,5 +1,5 @@
 import { makePlugin } from "@entities/Plugin/mocks/plugin.mock"
-import { renderWithProviders } from "@decorators/testing/renderWithProviders"
+import { renderWithProviders } from "@helpers/renderWithProviders/renderWithProviders.helper"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { usePluginCrud } from "../../model/hooks/usePluginCrud/usePluginCrud.hook"
 import { DeletePluginButton } from "./DeletePluginButton"

@@ -1,7 +1,7 @@
 {
-	"projectId": "Project:",
+	"projectId": "6b25b2aed36f31e5be2961c3",
 	"zip": true,
-	"projectToken": "",
+	"projectToken": "chpt_40774abed36d7c9",
 	"buildScriptName": "storybook:build",
 	"storybookConfigDir": "config/storybook",
 	"onlyChanged": true,

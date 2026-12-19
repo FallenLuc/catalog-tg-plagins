@@ -1,5 +1,5 @@
 import { makeCatalogFilter } from "@features/CatalogFilter/mocks/catalogFilter.mock"
-import { renderWithProviders } from "@decorators/testing/renderWithProviders"
+import { renderWithProviders } from "@helpers/renderWithProviders/renderWithProviders.helper"
 import { fireEvent, screen } from "@testing-library/react"
 import { CatalogPagination } from "./CatalogPagination"
 

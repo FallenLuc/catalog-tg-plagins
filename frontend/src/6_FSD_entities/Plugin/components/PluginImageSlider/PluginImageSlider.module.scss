@@ -25,6 +25,8 @@
 }
 
 .placeholder {
+	width: 100%;
+
 	height: var(--plugin-slide-height, 200px);
 
 	aspect-ratio: var(--plugin-slide-aspect-ratio, auto);

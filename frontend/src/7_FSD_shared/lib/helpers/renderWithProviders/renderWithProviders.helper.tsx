@@ -1,10 +1,10 @@
-import type { DeepPartial } from "@customTypes/global.types"
+import type { MainStateMap } from "@store"
 import { render, type RenderResult } from "@testing-library/react"
-import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
 import type { ReactElement, ReactNode } from "react"
-import { withQueryClient } from "./QueryClient.decorator"
-import { withRouter } from "./Router.decorator"
-import { withStore } from "./Store.decorator"
+import type { DeepPartial } from "react-hook-form"
+import { withQueryClient } from "@decorators/testing/QueryClient.decorator"
+import { withRouter } from "@decorators/testing/Router.decorator"
+import { withStore } from "@decorators/testing/Store.decorator"
 
 type RenderWithProvidersOptions = {
 	initialState?: DeepPartial<MainStateMap>
@@ -13,7 +13,7 @@ type RenderWithProvidersOptions = {
 
 /**
  * Рендер компонента внутри всех провайдеров приложения (Store + Query + Router),
- * собранных из декораторов этого же модуля.
+ * собранных из декораторов `@decorators/testing`.
  * Возвращает и `store`, и `queryClient`, чтобы в тесте можно было диспатчить
  * действия и проверять/греть кеш запросов.
  */
