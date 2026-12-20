@@ -1,12 +1,39 @@
+import { createRequire } from "node:module"
 import { type JestConfigWithTsJest, pathsToModuleNameMapper } from "ts-jest"
-import { compilerOptions } from "../../tsconfig.paths.json"
+
+type TsconfigPaths = {
+	compilerOptions: {
+		baseUrl: string
+		paths: Record<string, string[]>
+	}
+}
+
+const require = createRequire(import.meta.url)
+const { compilerOptions } = require("../../tsconfig.paths.json") as TsconfigPaths
 
 const config: JestConfigWithTsJest = {
 	clearMocks: true,
-	collectCoverage: false,
+	collectCoverage: true,
 	coverageDirectory: "coverage",
+	collectCoverageFrom: [
+		"src/**/model/helpers/**/*.{ts,tsx}",
+		"src/**/model/slice/**/*.{ts,tsx}",
+		"src/**/model/selectors/**/*.{ts,tsx}",
+		"src/**/model/hooks/**/*.{ts,tsx}",
+		"src/**/api/**/*.{ts,tsx}",
+		"src/**/config/**/helpers/**/*.{ts,tsx}",
+		"src/**/lib/helpers/**/*.{ts,tsx}"
+	],
+	coverageThreshold: {
+		global: {
+			branches: 85,
+			functions: 90,
+			lines: 90,
+			statements: 90
+		}
+	},
 	moduleFileExtensions: ["js", "mjs", "cjs", "jsx", "ts", "tsx", "json", "node"],
-	coveragePathIgnorePatterns: ["/node_modules/"],
+	coveragePathIgnorePatterns: ["/node_modules/", "/mocks/", "/index.ts"],
 	testEnvironment: "jsdom",
 	rootDir: "../../",
 	roots: ["<rootDir>"],
@@ -26,6 +53,7 @@ const config: JestConfigWithTsJest = {
 	moduleNameMapper: {
 		"\\.svg$": "<rootDir>/config/jest/mocks/jestSvg.mock.tsx",
 		"(\\.jpg|\\.png)$": "<rootDir>/config/jest/mocks/jestImage.mock.tsx",
+		"^virtua$": "<rootDir>/config/jest/mocks/jestVirtua.mock.tsx",
 		"\\.(s?css|less)$": "identity-obj-proxy",
 		...pathsToModuleNameMapper(compilerOptions.paths, {
 			prefix: "<rootDir>/"

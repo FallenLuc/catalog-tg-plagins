@@ -1,5 +1,5 @@
 // hooks
-export { usePluginCrud } from "./model/hooks/usePluginCrud.hook"
+export { usePluginCrud } from "./model/hooks/usePluginCrud/usePluginCrud.hook"
 
 // components
 export { PluginFormModal } from "./components/PluginFormModal/PluginFormModal"

@@ -42,9 +42,35 @@ uv run pre-commit install    # устанавливает git-хук
 cd backend && uv run pre-commit run --all-files
 ```
 
+## Тесты
+
+Бэкенд покрыт unit- и интеграционными тестами (`pytest`):
+
+- `tests/unit/` — быстрые тесты чистой логики (схемы, валидация, настройки, пароли), без БД;
+- `tests/integration/` — тесты HTTP-API на настоящей PostgreSQL (база `catalog_test`).
+
+Интеграционным тестам нужна PostgreSQL — поднимите её одной командой. Тестовую
+базу `catalog_test` `conftest.py` создаёт сам.
+
+```sh
+cd backend
+uv run poe db_up            # поднять PostgreSQL в Docker (нужно для интеграционных)
+uv run poe test             # всё сразу: unit + интеграционные + покрытие (порог 85%)
+uv run poe test_unit        # только unit (без БД)
+uv run poe test_integration # только интеграционные
+uv run poe db_down          # остановить PostgreSQL
+```
+
 ## Документация
 
 [Контракт API и примеры JSON](docs/api.md) · [Архитектура фронтенда](docs/frontend.md) · [Архитектура бэкенда](docs/backend.md)
+
+## Storybook и Chromatic
+
+UI-кит компонентов живёт в Storybook, а визуальные регрессии и ревью — в Chromatic:
+
+[![Storybook](https://img.shields.io/badge/Storybook-master-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://master--6b25b2aed36f31e5be2961c3.chromatic.com)
+[![Chromatic](https://img.shields.io/badge/Chromatic-master-FC521F?style=for-the-badge&logo=chromatic&logoColor=white)](https://www.chromatic.com/library?appId=6b25b2aed36f31e5be2961c3&branch=master)
 
 ## Запуск в Docker
 

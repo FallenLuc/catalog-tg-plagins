@@ -1,20 +1,13 @@
+import { QueryClientDecorator } from "@decorators/storybook/QueryClient.decorator"
 import { RouterDecorator } from "@decorators/storybook/Router.decorator"
-import { StoreDecorator } from "@decorators/storybook/Store.decorator"
 import { StyleDecorator } from "@decorators/storybook/Style.decorator"
+import { mswLoader } from "msw-storybook-addon/csf3"
 
 import type { Preview } from "@storybook/react"
 
 const preview: Preview = {
 	parameters: {
 		layout: "fullscreen",
-		mockAddonConfigs: {
-			globalMockData: [],
-			ignoreQueryParams: true,
-			disableUsingOriginal: false,
-			refreshStoryOnUpdate: true,
-
-			disable: true
-		},
 		backgrounds: {
 			values: [
 				{ name: "Dark", value: "#292929" },
@@ -23,10 +16,13 @@ const preview: Preview = {
 			default: "Dark"
 		},
 		controls: {
-			exclude: ["className", "classNames", "children", "data-testid"]
+			// Обработчики событий (onClose, onSubmit, onChange, ...) и служебные
+			// пропсы не являются состоянием компонента — убираем их из Controls.
+			exclude: /^(on[A-Z]|className|classNames|children|data-testid)/
 		}
 	},
-	decorators: [StyleDecorator, RouterDecorator, StoreDecorator({})]
+	loaders: [mswLoader()],
+	decorators: [StyleDecorator, QueryClientDecorator(), RouterDecorator]
 }
 
 export default preview

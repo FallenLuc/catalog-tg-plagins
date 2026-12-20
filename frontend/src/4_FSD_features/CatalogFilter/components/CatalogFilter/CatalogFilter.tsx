@@ -1,11 +1,11 @@
 import { SearchOutlined } from "@ant-design/icons"
 import { TagSelect, useTags } from "@entities/Tag"
 import { Flex, Input } from "antd"
-import { useCatalogFilterActions } from "../../model/slice/catalogFilter.slice"
+import { useCatalogFilterActions } from "../../model/slice/catalogFilterSlice/catalogFilter.slice"
 import {
 	useCatalogPluginSearchSelect,
 	useCatalogPluginSelectedTagsSelect
-} from "../../model/selectors/catalogFilter.selectors"
+} from "../../model/selectors/catalogFilterSelectors/catalogFilter.selectors"
 import styles from "./CatalogFilter.module.scss"
 
 export function CatalogFilter() {

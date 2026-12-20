@@ -1,6 +1,6 @@
 import { Pagination } from "antd"
-import { useCatalogFilterActions } from "../../model/slice/catalogFilter.slice"
-import { useCatalogPluginPageSelect } from "../../model/selectors/catalogFilter.selectors"
+import { useCatalogFilterActions } from "../../model/slice/catalogFilterSlice/catalogFilter.slice"
+import { useCatalogPluginPageSelect } from "../../model/selectors/catalogFilterSelectors/catalogFilter.selectors"
 import styles from "./CatalogPagination.module.scss"
 
 type CatalogPaginationProps = {

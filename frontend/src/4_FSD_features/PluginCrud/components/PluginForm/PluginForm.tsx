@@ -5,12 +5,12 @@ import { Controller, useForm } from "react-hook-form"
 import {
 	getPluginCrudErrorMessage,
 	getPluginCrudFieldErrors
-} from "../../model/helpers/pluginCrudError.helper"
+} from "../../model/helpers/pluginCrudError/pluginCrudError.helper"
 import {
 	EMPTY_PLUGIN_FORM_VALUES,
 	buildPluginWritePayload,
 	mapPluginToFormValues
-} from "../../model/helpers/pluginForm.helper"
+} from "../../model/helpers/pluginForm/pluginForm.helper"
 import type { PluginFormValues } from "../../model/types/pluginForm.types"
 import ImagesEditor from "./ImagesEditor/ImagesEditor"
 

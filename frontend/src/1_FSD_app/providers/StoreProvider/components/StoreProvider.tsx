@@ -1,5 +1,5 @@
-import { createReduxStore } from "@store/store"
-import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
+import { createReduxStore } from "@store"
+import type { MainStateMap } from "@store"
 import type { PropsWithChildren } from "react"
 import { memo } from "react"
 import { Provider } from "react-redux"

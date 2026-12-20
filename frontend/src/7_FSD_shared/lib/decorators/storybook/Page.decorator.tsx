@@ -1,7 +1,7 @@
 import { type Decorator } from "@storybook/react"
 
 export const PageDecorator: Decorator = Story => (
-	<div className="full-height page-wrapper">
+	<div className="page-container">
 		<Story />
 	</div>
 )

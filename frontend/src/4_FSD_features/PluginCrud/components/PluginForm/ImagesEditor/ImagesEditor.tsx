@@ -7,7 +7,10 @@ import { Image, message, Typography, Upload } from "antd"
 import type { UploadFile, UploadProps } from "antd"
 import { useState } from "react"
 import type { CSSProperties, ReactElement } from "react"
-import { MAX_IMAGES_PER_PLUGIN, getImageFileError } from "../../../model/helpers/imageFile.helper"
+import {
+	MAX_IMAGES_PER_PLUGIN,
+	getImageFileError
+} from "../../../model/helpers/imageFile/imageFile.helper"
 import styles from "./ImagesEditor.module.scss"
 
 const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp"

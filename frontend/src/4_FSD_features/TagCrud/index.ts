@@ -1,5 +1,5 @@
 // hooks
-export { useTagCrud } from "./model/hooks/useTagCrud.hook"
+export { useTagCrud } from "./model/hooks/useTagCrud/useTagCrud.hook"
 
 // components
 export { TagFormModal } from "./components/TagFormModal/TagFormModal"

@@ -3,8 +3,8 @@ import { Z_INDEX } from "@constants/zIndex.constant"
 import type { TagType } from "@entities/Tag"
 import { Button, message, Modal, Typography } from "antd"
 import { useState } from "react"
-import { getTagCrudErrorMessage } from "../../model/helpers/tagCrudError.helper"
-import { useTagCrud } from "../../model/hooks/useTagCrud.hook"
+import { getTagCrudErrorMessage } from "../../model/helpers/tagCrudError/tagCrudError.helper"
+import { useTagCrud } from "../../model/hooks/useTagCrud/useTagCrud.hook"
 
 type DeleteTagButtonProps = {
 	tag: TagType

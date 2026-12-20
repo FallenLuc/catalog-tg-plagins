@@ -12,6 +12,7 @@
 			"@app/*": ["./src/1_FSD_app/*"],
 			"@providers/*": ["./src/1_FSD_app/providers/*"],
 			"@store/*": ["./src/1_FSD_app/store/*"],
+			"@store": ["./src/1_FSD_app/store"],
 			"@styles/*": ["./src/1_FSD_app/styles/*"],
 
 			"@pages/*": ["./src/2_FSD_pages/*"],
@@ -30,7 +31,6 @@
 
 			"@decorators/*": ["./src/7_FSD_shared/lib/decorators/*"],
 			"@helpers/*": ["./src/7_FSD_shared/lib/helpers/*"],
-			"@mocks/*": ["./src/7_FSD_shared/lib/mocks/*"],
 			"@hooks/*": ["./src/7_FSD_shared/lib/hooks/*"]
 		}
 	}

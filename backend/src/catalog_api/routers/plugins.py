@@ -130,6 +130,10 @@ def update_plugin(
     removed_images = [img for img in plugin.images if img.id not in set(kept_ids)]
     removed_keys = [img.storage_key for img in removed_images]
 
+    for offset, img in enumerate(plugin.images):
+        img.position = 10_000 + offset
+    db.flush()
+
     new_keys = iter(keys)
     final_images: list[PluginImage] = []
     for position, ref in enumerate(body.images):

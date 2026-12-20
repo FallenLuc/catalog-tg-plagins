@@ -12,6 +12,7 @@ venv/
 .coverage
 htmlcov/
 coverage.xml
+reports/
 
 # Lint cache (ruff)
 .ruff_cache/

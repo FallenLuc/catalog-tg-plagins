@@ -26,9 +26,14 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: auto;
 	min-height: 100vh;
-	padding: 20px;
+	padding: var(--gap-l);
+}
+
+.restriction-container-narrow {
+	width: 100%;
+	max-width: 360px;
+	margin: 0 auto;
 }
 
 .restriction-container {
@@ -41,4 +46,17 @@
 	width: 100%;
 	max-width: 1000px;
 	margin: 0 auto;
+}
+
+// Ширина select-компонентов (TagSelect) в сторибуке — в проде её задаёт
+// контейнер фильтра (`min-width: 220px`), а в изолированной стори — этот класс.
+.story-select {
+	min-width: 220px;
+}
+
+.page-container {
+	height: 100vh;
+	padding: var(--gap-l);
+
+	overflow: hidden;
 }

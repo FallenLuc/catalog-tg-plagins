@@ -1,5 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit"
-import type { MainStateMap } from "@store/model/storeTypes/mainState.map"
+import type { MainStateMap } from "@store"
 import { useSelector } from "react-redux"
 
 type selectorType<T> = (state: MainStateMap) => T

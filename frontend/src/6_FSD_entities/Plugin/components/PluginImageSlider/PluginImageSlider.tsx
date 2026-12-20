@@ -1,11 +1,38 @@
 import { PictureOutlined } from "@ant-design/icons"
 import { Carousel, Flex } from "antd"
+import { useState } from "react"
 import type { PluginImageType } from "../../types/plugin"
 import styles from "./PluginImageSlider.module.scss"
 
 type PluginImageSliderProps = {
 	images: PluginImageType[]
 	name: string
+}
+
+function SlideImage({ image, name }: { image: PluginImageType; name: string }) {
+	const [isFailed, setIsFailed] = useState(false)
+
+	if (isFailed) {
+		return (
+			<Flex
+				align="center"
+				justify="center"
+				className={styles.fallback}
+			>
+				<PictureOutlined aria-hidden />
+			</Flex>
+		)
+	}
+
+	return (
+		<img
+			alt={name}
+			className={styles.image}
+			loading="lazy"
+			src={image.url}
+			onError={() => setIsFailed(true)}
+		/>
+	)
 }
 
 export function PluginImageSlider({ images, name }: PluginImageSliderProps) {
@@ -32,11 +59,9 @@ export function PluginImageSlider({ images, name }: PluginImageSliderProps) {
 					key={image.id}
 					className={styles.slide}
 				>
-					<img
-						alt={name}
-						className={styles.image}
-						loading="lazy"
-						src={image.url}
+					<SlideImage
+						image={image}
+						name={name}
 					/>
 				</div>
 			))}
