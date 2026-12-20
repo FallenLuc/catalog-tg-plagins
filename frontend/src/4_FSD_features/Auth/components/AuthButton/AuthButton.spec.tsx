@@ -46,6 +46,17 @@ describe("AuthButton", () => {
 		expect(screen.getByRole("button", { name: "Войти" })).toBeInTheDocument()
 	})
 
+	it("открывает модалку входа с формой по клику на «Войти»", async () => {
+		mockAuthorization()
+
+		renderWithProviders(<AuthButton />)
+
+		fireEvent.click(screen.getByRole("button", { name: "Войти" }))
+
+		expect(await screen.findByText("Вход")).toBeInTheDocument()
+		expect(await screen.findByPlaceholderText("Логин")).toBeInTheDocument()
+	})
+
 	it("показывает кнопку выхода для админа и вызывает logout", () => {
 		const logout = jest.fn().mockResolvedValue(undefined)
 		mockAuthorization({ isAdmin: true, logout })

@@ -1,6 +1,8 @@
 import { CenterDecorator } from "@decorators/storybook/Center.decorator"
 import { RestrictionDecorator } from "@decorators/storybook/Restriction.decorator"
+import { SessionRoleDecorator } from "@decorators/storybook/SessionRole.decorator"
 import { makePlugin, makePluginImage } from "@entities/Plugin/mocks/plugin.mock"
+import { PluginCardActions } from "@features/PluginCrud"
 import { makePlaceholderImage } from "@helpers/makePlaceholderImage/makePlaceholderImage.helper"
 import { withNoControls } from "@helpers/withNoControls/withNoControls.helper"
 import type { Meta, StoryObj } from "@storybook/react-webpack5"
@@ -12,32 +14,50 @@ type PluginCardDetailsArgs = {
 	price: string
 	externalUrl: string
 	imageCount: number
+	admin: boolean
+	plugin?: never
+	actions?: never
 }
 
-const meta: Meta<PluginCardDetailsArgs> = {
-	title: "entities/PluginCardDetails",
-	render: args => (
+function PluginCardDetailsDemo({
+	name,
+	description,
+	price,
+	externalUrl,
+	imageCount,
+	admin
+}: PluginCardDetailsArgs) {
+	const plugin = makePlugin({
+		name,
+		description,
+		price,
+		external_url: externalUrl || null,
+		images: Array.from({ length: imageCount }, (_, index) =>
+			makePluginImage({
+				id: String(index + 1),
+				url: makePlaceholderImage(`Изображение ${index + 1}`)
+			})
+		)
+	})
+
+	return (
 		<PluginCardDetails
-			plugin={makePlugin({
-				name: args.name,
-				description: args.description,
-				price: args.price,
-				external_url: args.externalUrl || null,
-				images: Array.from({ length: args.imageCount }, (_, index) =>
-					makePluginImage({
-						id: String(index + 1),
-						url: makePlaceholderImage(`Изображение ${index + 1}`)
-					})
-				)
-			})}
+			plugin={plugin}
+			actions={admin ? <PluginCardActions plugin={plugin} /> : undefined}
 		/>
-	),
-	decorators: [CenterDecorator, RestrictionDecorator("large")],
+	)
+}
+
+const meta: Meta<typeof PluginCardDetailsDemo> = {
+	title: "entities/PluginCardDetails",
+	component: PluginCardDetailsDemo,
+	decorators: [CenterDecorator, RestrictionDecorator("large"), SessionRoleDecorator],
 	argTypes: {
+		plugin: { control: { disable: true }, table: { disable: true } },
+		actions: { control: { disable: true }, table: { disable: true } },
+		admin: { control: "boolean" },
 		price: { description: "Пустая строка скрывает цену" },
-		externalUrl: {
-			description: "Пустая строка скрывает ссылку «Сайт плагина»"
-		},
+		externalUrl: { description: "Пустая строка скрывает ссылку «Сайт плагина»" },
 		imageCount: { control: { type: "range", min: 0, max: 5, step: 1 } }
 	},
 	args: {
@@ -46,24 +66,21 @@ const meta: Meta<PluginCardDetailsArgs> = {
 			"Подробное описание плагина: возможности, сценарии использования и преимущества.",
 		price: "1 490 ₽",
 		externalUrl: "https://example.org",
-		imageCount: 3
+		imageCount: 3,
+		admin: true
 	}
 }
 
 export default meta
 
-type Story = StoryObj<PluginCardDetailsArgs>
+type Story = StoryObj<typeof PluginCardDetailsDemo>
 
 export const Interactive: Story = {}
 
-export const WithoutPrice: Story = withNoControls({
-	args: { price: "" }
-})
-
-export const WithoutExternalLink: Story = withNoControls({
-	args: { externalUrl: "" }
-})
-
 export const NoImages: Story = withNoControls({
-	args: { imageCount: 0 }
+	args: { imageCount: 0, admin: false }
+})
+
+export const WithActions: Story = withNoControls({
+	args: { admin: true }
 })

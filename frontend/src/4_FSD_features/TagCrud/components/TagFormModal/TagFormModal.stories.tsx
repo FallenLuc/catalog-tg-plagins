@@ -1,15 +1,14 @@
-import { withNoControls } from "@helpers/withNoControls/withNoControls.helper"
+import { API_ERROR_CODES, ApiError } from "@api/errors/ApiError.error"
 import { makeTagWriteDto } from "@entities/Tag/mocks/tag.mock"
+import { withNoControls } from "@helpers/withNoControls/withNoControls.helper"
 import type { Meta, StoryObj } from "@storybook/react-webpack5"
-import { fn } from "storybook/test"
+import { fireEvent, fn, within } from "storybook/test"
 import { TagFormModal } from "./TagFormModal"
 
 const meta: Meta<typeof TagFormModal> = {
 	title: "features/TagFormModal",
 	component: TagFormModal,
 	argTypes: {
-		// Модалка всегда открыта в стори; заголовок, текст кнопки и стартовые
-		// значения фиксируются конкретной историей, а не контролами.
 		open: { table: { disable: true } },
 		title: { table: { disable: true } },
 		submitText: { table: { disable: true } },
@@ -50,4 +49,53 @@ export const Submitting: Story = withNoControls({
 
 export const Loading: Story = withNoControls({
 	args: { loading: true }
+})
+
+export const EmptySubmit: Story = withNoControls({
+	play: async () => {
+		const body = within(document.body)
+
+		await body.findByPlaceholderText("Название тега")
+		fireEvent.click(body.getByRole("button", { name: "Создать" }))
+
+		await body.findByText("Введите название тега")
+	}
+})
+
+export const InvalidChannelId: Story = withNoControls({
+	play: async () => {
+		const body = within(document.body)
+
+		await body.findByPlaceholderText("Название тега")
+		fireEvent.change(body.getByPlaceholderText("Название тега"), {
+			target: { value: "Новинки" }
+		})
+		fireEvent.change(body.getByPlaceholderText("Необязательно"), {
+			target: { value: "abc" }
+		})
+		fireEvent.click(body.getByRole("button", { name: "Создать" }))
+
+		await body.findByText("ID канала должен быть числом")
+	}
+})
+
+export const SubmitError: Story = withNoControls({
+	args: {
+		onSubmit: async () => {
+			throw new ApiError("Тег с таким названием уже существует", {
+				code: API_ERROR_CODES.tagTextConflict
+			})
+		}
+	},
+	play: async () => {
+		const body = within(document.body)
+
+		await body.findByPlaceholderText("Название тега")
+		fireEvent.change(body.getByPlaceholderText("Название тега"), {
+			target: { value: "Новинки" }
+		})
+		fireEvent.click(body.getByRole("button", { name: "Создать" }))
+
+		await body.findByText("Тег с таким названием уже существует")
+	}
 })

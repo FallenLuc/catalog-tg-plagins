@@ -1,5 +1,5 @@
 import { makePluginImage } from "@entities/Plugin/mocks/plugin.mock"
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { PluginImageSlider } from "./PluginImageSlider"
 
 describe("PluginImageSlider", () => {
@@ -35,5 +35,19 @@ describe("PluginImageSlider", () => {
 			expect.arrayContaining(["/media/1.png", "/media/2.png"])
 		)
 		imgs.forEach(img => expect(img).toHaveAttribute("alt", "Плагин"))
+	})
+
+	it("показывает фолбэк, если изображение не загрузилось", () => {
+		const { container } = render(
+			<PluginImageSlider
+				images={[makePluginImage({ id: "1", url: "/broken.png" })]}
+				name="Плагин"
+			/>
+		)
+
+		Array.from(container.querySelectorAll("img")).forEach(img => fireEvent.error(img))
+
+		expect(container.querySelector("img")).not.toBeInTheDocument()
+		expect(container.querySelector(".fallback")).toBeInTheDocument()
 	})
 })
