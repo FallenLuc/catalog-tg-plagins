@@ -12,7 +12,7 @@ const TAGS = [
 	makeTagDto({ id: 1, text: "Новинки" }),
 	makeTagDto({ id: 2, text: "Скидки" }),
 	makeTagDto({ id: 3, text: "Популярное" }),
-	makeTagDto({ id: 4, text: "Бесплатные" })
+	makeTagDto({ id: 4, text: "Free" })
 ]
 
 const TAG_TEXTS = TAGS.map(tag => tag.text)
@@ -63,6 +63,6 @@ export const Interactive: Story = {}
 export const Prefilled: Story = withNoControls({
 	args: {
 		search: "плагин",
-		selectedTags: ["Новинки", "Популярное"]
+		selectedTags: ["Новинки", "Free"]
 	}
 })
